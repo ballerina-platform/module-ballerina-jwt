@@ -94,3 +94,8 @@ isolated function encodeBase64Url(byte[] input) returns string = @java:Method {
 isolated function decodeBase64Url(string input) returns byte[]|Error = @java:Method {
     'class: "io.ballerina.stdlib.jwt.JwtUtils"
 } external;
+
+// Compares the two byte arrays in constant time to avoid leaking the matching prefix length through timing.
+isolated function equalConstantTime(byte[] value, byte[] expectedValue) returns boolean = @java:Method {
+    'class: "io.ballerina.stdlib.jwt.JwtUtils"
+} external;

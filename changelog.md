@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Compare HMAC signatures in constant time during JWT signature validation, to avoid leaking information about the expected signature through response timing
+
 ## [2.15.2] - 2026-10-08
 
 ### Added

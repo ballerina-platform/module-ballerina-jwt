@@ -26,6 +26,7 @@ import io.ballerina.runtime.api.values.BError;
 import io.ballerina.runtime.api.values.BString;
 
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Base64;
 
 /**
@@ -49,6 +50,18 @@ public class JwtUtils {
         } catch (IllegalArgumentException e) {
             return createError("Input is not a valid Base64 URL encoded value. " + e.getMessage());
         }
+    }
+
+    /**
+     * Compares two byte arrays in constant time, so that the time taken does not reveal how many leading bytes
+     * of the two arrays match. This must be used when comparing a computed signature against an untrusted one.
+     *
+     * @param value         the byte array to compare
+     * @param expectedValue the expected byte array
+     * @return true if both arrays have the same length and content, false otherwise
+     */
+    public static boolean equalConstantTime(BArray value, BArray expectedValue) {
+        return MessageDigest.isEqual(value.getBytes(), expectedValue.getBytes());
     }
 
     public static BError createError(String errMsg) {

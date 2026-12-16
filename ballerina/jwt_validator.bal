@@ -530,7 +530,7 @@ isolated function assertHmacSignature(SigningAlgorithm alg, byte[] assertion, by
         HS256 => {
             byte[]|crypto:Error signature = crypto:hmacSha256(assertion, secret.toBytes());
             if signature is byte[] {
-                return signature == signaturePart;
+                return equalConstantTime(signature, signaturePart);
             } else {
                 return prepareError("HMAC secret key validation failed for SHA256 algorithm.", signature);
             }
@@ -538,7 +538,7 @@ isolated function assertHmacSignature(SigningAlgorithm alg, byte[] assertion, by
         HS384 => {
             byte[]|crypto:Error signature = crypto:hmacSha384(assertion, secret.toBytes());
             if signature is byte[] {
-                return signature == signaturePart;
+                return equalConstantTime(signature, signaturePart);
             } else {
                 return prepareError("HMAC secret key validation failed for SHA384 algorithm.", signature);
             }
@@ -546,7 +546,7 @@ isolated function assertHmacSignature(SigningAlgorithm alg, byte[] assertion, by
         HS512 => {
             byte[]|crypto:Error signature = crypto:hmacSha512(assertion, secret.toBytes());
             if signature is byte[] {
-                return signature == signaturePart;
+                return equalConstantTime(signature, signaturePart);
             } else {
                 return prepareError("HMAC secret key validation failed for SHA512 algorithm.", signature);
             }
