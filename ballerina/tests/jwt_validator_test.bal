@@ -792,6 +792,60 @@ isolated function testValidateJwtSignatureWithInvalidSharedSecret() {
 }
 
 @test:Config {}
+isolated function testValidateJwtSignatureWithTamperedHmacSignature() returns error? {
+    ValidatorConfig validatorConfig = {
+        issuer: "wso2",
+        audience: ["ballerina", "ballerinaSamples"],
+        clockSkew: 60,
+        signatureConfig: {
+            secret: "s3cr3t"
+        }
+    };
+    string[] jwtComponents = re `\.`.split(JWT6);
+    byte[] signature = check decodeBase64Url(jwtComponents[2]);
+    int lastIndex = signature.length() - 1;
+    signature[lastIndex] = <byte>(signature[lastIndex] ^ 1);
+    string tamperedJwt = jwtComponents[0] + "." + jwtComponents[1] + "." + encodeBase64Url(signature);
+    Payload|Error result = validate(tamperedJwt, validatorConfig);
+    if result is Error {
+        assertContains(result, "JWT signature validation with shared secret has failed.");
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+}
+
+@test:Config {}
+isolated function testValidateJwtSignatureWithTruncatedHmacSignature() returns error? {
+    ValidatorConfig validatorConfig = {
+        issuer: "wso2",
+        audience: ["ballerina", "ballerinaSamples"],
+        clockSkew: 60,
+        signatureConfig: {
+            secret: "s3cr3t"
+        }
+    };
+    string[] jwtComponents = re `\.`.split(JWT6);
+    byte[] signature = check decodeBase64Url(jwtComponents[2]);
+    byte[] truncatedSignature = signature.slice(0, signature.length() - 1);
+    string truncatedJwt = jwtComponents[0] + "." + jwtComponents[1] + "." + encodeBase64Url(truncatedSignature);
+    Payload|Error result = validate(truncatedJwt, validatorConfig);
+    if result is Error {
+        assertContains(result, "JWT signature validation with shared secret has failed.");
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+}
+
+@test:Config {}
+isolated function testEqualConstantTime() {
+    test:assertTrue(equalConstantTime([1, 2, 3], [1, 2, 3]));
+    test:assertTrue(equalConstantTime([], []));
+    test:assertFalse(equalConstantTime([1, 2, 3], [1, 2, 4]));
+    test:assertFalse(equalConstantTime([1, 2, 3], [1, 2]));
+    test:assertFalse(equalConstantTime([1, 2, 3], []));
+}
+
+@test:Config {}
 isolated function testValidateJwtSignatureWithInvalidAlgorithm() {
     ValidatorConfig validatorConfig = {
         issuer: "wso2",
