@@ -81,7 +81,7 @@
     "fileName": "rule6/jwks_tls_disabled.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
     "message": "`disable: true` disables TLS certificate validation on the JWKS endpoint client.",
-    "hint": "Remove `disable: true` from the `secureSocket` of the JWKS endpoint client.",
+    "hint": "Replace `disable: true` with a `cert` that trusts the JWKS endpoint, or remove the `secureSocket` to use the default trust store.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "7f86165657e00b300892426b521bee22:1"
     }
@@ -168,7 +168,7 @@
     "fileName": "rule6/jwks_tls_disabled.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
     "message": "`disable: true` disables TLS certificate validation on the JWKS endpoint client.",
-    "hint": "Remove `disable: true` from the `secureSocket` of the JWKS endpoint client.",
+    "hint": "Replace `disable: true` with a `cert` that trusts the JWKS endpoint, or remove the `secureSocket` to use the default trust store.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "7f86165657e00b300892426b521bee22:2"
     }
@@ -293,7 +293,7 @@
     "fileName": "rule6/jwks_tls_disabled.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
     "message": "`disable: DISABLE_TLS` disables TLS certificate validation on the JWKS endpoint client.",
-    "hint": "Remove `disable: DISABLE_TLS` from the `secureSocket` of the JWKS endpoint client.",
+    "hint": "Replace `disable: DISABLE_TLS` with a `cert` that trusts the JWKS endpoint, or remove the `secureSocket` to use the default trust store.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "de34fca3bd61207d66f18602439acaa6:1"
     }

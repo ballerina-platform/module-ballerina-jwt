@@ -47,7 +47,8 @@ public class AvoidDisabledJwksTlsRule implements JwtFunctionRule {
     private static final String MESSAGE =
             "`%s` disables TLS certificate validation on the JWKS endpoint client.";
     private static final String HINT =
-            "Remove `%s` from the `secureSocket` of the JWKS endpoint client.";
+            "Replace `%s` with a `cert` that trusts the JWKS endpoint, or remove the `secureSocket` to use the "
+                    + "default trust store.";
 
     @Override
     public void analyze(JwtFunctionContext context) {
