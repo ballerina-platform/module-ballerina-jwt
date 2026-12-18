@@ -2,161 +2,338 @@
   {
     "location": {
       "filePath": "jwks_tls_disabled.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
       "startOffset": 745,
-      "length": 6
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
       "id": "ballerina:3",
       "numericId": 3,
-      "description": "Non isolated public function",
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule6/jwks_tls_disabled.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
+    "message": "Public function `inlineDisabledJwksTls` is not `isolated`.",
+    "hint": "Mark function `inlineDisabledJwksTls` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "da6627a9b7620aa3616715f020963a75:1"
+    }
   },
   {
     "location": {
       "filePath": "jwks_tls_disabled.bal",
-      "startLine": 37,
-      "endLine": 37,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1266,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule6/jwks_tls_disabled.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal"
-  },
-  {
-    "location": {
-      "filePath": "jwks_tls_disabled.bal",
-      "startLine": 61,
-      "endLine": 61,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1896,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule6/jwks_tls_disabled.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal"
-  },
-  {
-    "location": {
-      "filePath": "jwks_tls_disabled.bal",
-      "startLine": 78,
-      "endLine": 78,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 2354,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule6/jwks_tls_disabled.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal"
-  },
-  {
-    "location": {
-      "filePath": "jwks_tls_disabled.bal",
-      "startLine": 96,
-      "endLine": 96,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 2890,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule6/jwks_tls_disabled.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal"
-  },
-  {
-    "location": {
-      "filePath": "jwks_tls_disabled.bal",
-      "startLine": 28,
-      "endLine": 28,
-      "startColumn": 24,
-      "endColumn": 37,
+      "startLine": 29,
+      "endLine": 29,
+      "startColumn": 25,
+      "endColumn": 38,
       "startOffset": 1115,
-      "length": 13
+      "length": 13,
+      "snippet": "disable: true"
     },
     "rule": {
       "id": "ballerina/jwt:6",
       "numericId": 6,
+      "name": "Avoid disabling TLS validation on the JWKS endpoint client",
       "description": "TLS certificate validation is disabled on the client used to fetch signing keys from a JWKS endpoint.",
+      "details": "Disabling TLS certificate validation on the client used to fetch signing keys from a JWKS endpoint allows an attacker in a position to intercept the connection to serve their own signing keys, defeating signature verification entirely and allowing forged tokens to be accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-6",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "tls"
+      ],
+      "standards": {
+        "cwe": [
+          295,
+          296
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule6/jwks_tls_disabled.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
+    "message": "`disable: true` disables TLS certificate validation on the JWKS endpoint client.",
+    "hint": "Remove `disable: true` from the `secureSocket` of the JWKS endpoint client.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7f86165657e00b300892426b521bee22:1"
+    }
   },
   {
     "location": {
       "filePath": "jwks_tls_disabled.bal",
-      "startLine": 57,
-      "endLine": 57,
-      "startColumn": 8,
-      "endColumn": 21,
+      "startLine": 38,
+      "endLine": 38,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1266,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule6/jwks_tls_disabled.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
+    "message": "Public function `validatedJwksTls` is not `isolated`.",
+    "hint": "Mark function `validatedJwksTls` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "f107d4ac75f154c6eb9407e347a30464:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "jwks_tls_disabled.bal",
+      "startLine": 58,
+      "endLine": 58,
+      "startColumn": 9,
+      "endColumn": 22,
       "startOffset": 1872,
-      "length": 13
+      "length": 13,
+      "snippet": "disable: true"
     },
     "rule": {
       "id": "ballerina/jwt:6",
       "numericId": 6,
+      "name": "Avoid disabling TLS validation on the JWKS endpoint client",
       "description": "TLS certificate validation is disabled on the client used to fetch signing keys from a JWKS endpoint.",
+      "details": "Disabling TLS certificate validation on the client used to fetch signing keys from a JWKS endpoint allows an attacker in a position to intercept the connection to serve their own signing keys, defeating signature verification entirely and allowing forged tokens to be accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-6",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "tls"
+      ],
+      "standards": {
+        "cwe": [
+          295,
+          296
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule6/jwks_tls_disabled.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
+    "message": "`disable: true` disables TLS certificate validation on the JWKS endpoint client.",
+    "hint": "Remove `disable: true` from the `secureSocket` of the JWKS endpoint client.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7f86165657e00b300892426b521bee22:2"
+    }
   },
   {
     "location": {
       "filePath": "jwks_tls_disabled.bal",
-      "startLine": 87,
-      "endLine": 87,
-      "startColumn": 24,
-      "endColumn": 44,
+      "startLine": 62,
+      "endLine": 62,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1896,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule6/jwks_tls_disabled.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
+    "message": "Public function `variableJwksClientConfig` is not `isolated`.",
+    "hint": "Mark function `variableJwksClientConfig` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "f7e06f40fcae532177ec86be763cfb51:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "jwks_tls_disabled.bal",
+      "startLine": 79,
+      "endLine": 79,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 2354,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule6/jwks_tls_disabled.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
+    "message": "Public function `constantDisabledJwksTls` is not `isolated`.",
+    "hint": "Mark function `constantDisabledJwksTls` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "bc9e60e925c2f8313396be60839fd4af:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "jwks_tls_disabled.bal",
+      "startLine": 88,
+      "endLine": 88,
+      "startColumn": 25,
+      "endColumn": 45,
       "startOffset": 2726,
-      "length": 20
+      "length": 20,
+      "snippet": "disable: DISABLE_TLS"
     },
     "rule": {
       "id": "ballerina/jwt:6",
       "numericId": 6,
+      "name": "Avoid disabling TLS validation on the JWKS endpoint client",
       "description": "TLS certificate validation is disabled on the client used to fetch signing keys from a JWKS endpoint.",
+      "details": "Disabling TLS certificate validation on the client used to fetch signing keys from a JWKS endpoint allows an attacker in a position to intercept the connection to serve their own signing keys, defeating signature verification entirely and allowing forged tokens to be accepted.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-6",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "tls"
+      ],
+      "standards": {
+        "cwe": [
+          295,
+          296
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule6/jwks_tls_disabled.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
+    "message": "`disable: DISABLE_TLS` disables TLS certificate validation on the JWKS endpoint client.",
+    "hint": "Remove `disable: DISABLE_TLS` from the `secureSocket` of the JWKS endpoint client.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "de34fca3bd61207d66f18602439acaa6:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "jwks_tls_disabled.bal",
+      "startLine": 97,
+      "endLine": 97,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 2890,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule6/jwks_tls_disabled.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule6/jwks_tls_disabled.bal",
+    "message": "Public function `constantEnabledJwksTls` is not `isolated`.",
+    "hint": "Mark function `constantEnabledJwksTls` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "fc264e90049570a6cb82f5b566383cfb:1"
+    }
   }
 ]

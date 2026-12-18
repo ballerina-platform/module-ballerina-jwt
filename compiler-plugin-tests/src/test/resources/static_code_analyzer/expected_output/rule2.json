@@ -2,161 +2,335 @@
   {
     "location": {
       "filePath": "no_signature_config.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 733,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/no_signature_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal"
-  },
-  {
-    "location": {
-      "filePath": "no_signature_config.bal",
-      "startLine": 32,
-      "endLine": 32,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1051,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/no_signature_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal"
-  },
-  {
-    "location": {
-      "filePath": "no_signature_config.bal",
-      "startLine": 37,
-      "endLine": 37,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1285,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/no_signature_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal"
-  },
-  {
-    "location": {
-      "filePath": "no_signature_config.bal",
-      "startLine": 48,
-      "endLine": 48,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1602,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/no_signature_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal"
-  },
-  {
-    "location": {
-      "filePath": "no_signature_config.bal",
-      "startLine": 54,
-      "endLine": 54,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1858,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/no_signature_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal"
-  },
-  {
-    "location": {
-      "filePath": "no_signature_config.bal",
       "startLine": 20,
-      "endLine": 23,
-      "startColumn": 26,
-      "endColumn": 6,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 733,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/no_signature_config.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal",
+    "message": "Public function `inlineWithoutSignatureConfig` is not `isolated`.",
+    "hint": "Mark function `inlineWithoutSignatureConfig` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ca512ff0a41dfc3035751bb0014ffd4e:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "no_signature_config.bal",
+      "startLine": 21,
+      "endLine": 24,
+      "startColumn": 27,
+      "endColumn": 7,
       "startOffset": 835,
-      "length": 82
+      "length": 82,
+      "snippet": "jwt:validate(token, {\n        issuer: \"wso2\",\n        audience: \"ballerina\"\n    })"
     },
     "rule": {
       "id": "ballerina/jwt:2",
       "numericId": 2,
+      "name": "Avoid validating JSON Web Tokens without a signature configuration",
       "description": "A JSON Web Token is validated without a signature configuration, so its signature is never verified.",
+      "details": "Validating a JSON Web Token without a signature configuration means the token's signature is never cryptographically verified, so an attacker can submit a forged or tampered token with arbitrary claims and have it accepted as valid.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-2",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/no_signature_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal",
+    "message": "`jwt:validate` validates the token without a signature configuration, so its signature is never verified.",
+    "hint": "Add a `signatureConfig` to the configuration that `jwt:validate` validates the token with.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b6ef04da94d44b5a2b45d863ad6f1fc3:1"
+    }
   },
   {
     "location": {
       "filePath": "no_signature_config.bal",
       "startLine": 33,
       "endLine": 33,
-      "startColumn": 26,
-      "endColumn": 70,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1051,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/no_signature_config.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal",
+    "message": "Public function `moduleVariableWithoutSignatureConfig` is not `isolated`.",
+    "hint": "Mark function `moduleVariableWithoutSignatureConfig` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "22a9f17d66046117b855b6a9cdec7198:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "no_signature_config.bal",
+      "startLine": 34,
+      "endLine": 34,
+      "startColumn": 27,
+      "endColumn": 71,
       "startOffset": 1161,
-      "length": 44
+      "length": 44,
+      "snippet": "jwt:validate(token, unsignedValidatorConfig)"
     },
     "rule": {
       "id": "ballerina/jwt:2",
       "numericId": 2,
+      "name": "Avoid validating JSON Web Tokens without a signature configuration",
       "description": "A JSON Web Token is validated without a signature configuration, so its signature is never verified.",
+      "details": "Validating a JSON Web Token without a signature configuration means the token's signature is never cryptographically verified, so an attacker can submit a forged or tampered token with arbitrary claims and have it accepted as valid.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-2",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/no_signature_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal",
+    "message": "`jwt:validate` validates the token without a signature configuration, so its signature is never verified.",
+    "hint": "Add a `signatureConfig` to the configuration that `jwt:validate` validates the token with.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "0ceef7792dd78c3d50846f7582bf32e2:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "no_signature_config.bal",
+      "startLine": 38,
+      "endLine": 38,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1285,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/no_signature_config.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal",
+    "message": "Public function `withSignatureConfig` is not `isolated`.",
+    "hint": "Mark function `withSignatureConfig` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "10618c7ad36209f589dacb6139e797a2:1"
+    }
   },
   {
     "location": {
       "filePath": "no_signature_config.bal",
       "startLine": 49,
       "endLine": 49,
-      "startColumn": 26,
-      "endColumn": 69,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1602,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/no_signature_config.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal",
+    "message": "Public function `siblingDocumentConfig` is not `isolated`.",
+    "hint": "Mark function `siblingDocumentConfig` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "051f7d146d0b7cf0812b7e51f5a51633:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "no_signature_config.bal",
+      "startLine": 50,
+      "endLine": 50,
+      "startColumn": 27,
+      "endColumn": 70,
       "startOffset": 1697,
-      "length": 43
+      "length": 43,
+      "snippet": "jwt:validate(token, siblingValidatorConfig)"
     },
     "rule": {
       "id": "ballerina/jwt:2",
       "numericId": 2,
+      "name": "Avoid validating JSON Web Tokens without a signature configuration",
       "description": "A JSON Web Token is validated without a signature configuration, so its signature is never verified.",
+      "details": "Validating a JSON Web Token without a signature configuration means the token's signature is never cryptographically verified, so an attacker can submit a forged or tampered token with arbitrary claims and have it accepted as valid.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-2",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/no_signature_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal",
+    "message": "`jwt:validate` validates the token without a signature configuration, so its signature is never verified.",
+    "hint": "Add a `signatureConfig` to the configuration that `jwt:validate` validates the token with.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "28b78fb493102320d2c513dfa687aaa3:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "no_signature_config.bal",
+      "startLine": 55,
+      "endLine": 55,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1858,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/no_signature_config.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/no_signature_config.bal",
+    "message": "Public function `reassignedBeforeUse` is not `isolated`.",
+    "hint": "Mark function `reassignedBeforeUse` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e8383cb5b0c7dbb00a21a74a6af4f6b7:1"
+    }
   }
 ]

@@ -20,6 +20,7 @@ package io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.jwtrules;
 
 import io.ballerina.compiler.syntax.tree.SpecificFieldNode;
 import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtFunctionContext;
+import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtAnalysisUtils.findField;
 import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtConstants.ALGORITHM;
@@ -40,19 +41,21 @@ import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtRule.AVOID_
  */
 public class AvoidWeakCipherAlgorithmsRule implements JwtFunctionRule {
 
+    private static final String MESSAGE =
+            "The token is issued with `%s`, which leaves it unsigned.";
+    private static final String HINT =
+            "Replace `%s` with a strong signature algorithm, such as RS256.";
     private static final String NONE = "none";
 
     @Override
     public void analyze(JwtFunctionContext context) {
-        boolean usesNoneAlgorithm = context.getNestedConfigRecord(SIGNATURE_CONFIG)
+        context.getNestedConfigRecord(SIGNATURE_CONFIG)
                 .flatMap(signatureConfig -> findField(signatureConfig, ALGORITHM))
                 .flatMap(SpecificFieldNode::valueExpr)
-                .flatMap(context::getStringValue)
-                .filter(NONE::equals)
-                .isPresent();
-        if (usesNoneAlgorithm) {
-            context.reportIssue(context.getFunctionLocation(), getRuleId());
-        }
+                .filter(algorithm -> context.getStringValue(algorithm).filter(NONE::equals).isPresent())
+                .map(ScanToolCompatibility::code)
+                .ifPresent(algorithm -> context.reportIssue(context.getFunctionLocation(), getRuleId(), MESSAGE,
+                        algorithm, HINT, algorithm));
     }
 
     @Override

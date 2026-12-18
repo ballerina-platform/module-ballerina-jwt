@@ -3,3 +3,4 @@
 
 # Ensure the static analyzer fixtures use LF: the expected output records byte offsets into them.
 *.bal eol=lf
+*.json eol=lf

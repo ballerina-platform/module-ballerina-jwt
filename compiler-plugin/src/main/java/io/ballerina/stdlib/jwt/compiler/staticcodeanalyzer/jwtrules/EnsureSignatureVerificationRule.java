@@ -35,10 +35,16 @@ import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtRule.ENSURE
  */
 public class EnsureSignatureVerificationRule implements JwtFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` validates the token without a signature configuration, so its signature is never verified.";
+    private static final String HINT =
+            "Add a `signatureConfig` to the configuration that `%s` validates the token with.";
+
     @Override
     public void analyze(JwtFunctionContext context) {
         if (context.getConfigField(SIGNATURE_CONFIG).isEmpty()) {
-            context.reportIssue(context.getFunctionLocation(), getRuleId());
+            String function = context.getFunctionReference();
+            context.reportIssue(context.getFunctionLocation(), getRuleId(), MESSAGE, function, HINT, function);
         }
     }
 

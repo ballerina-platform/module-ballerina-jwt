@@ -25,6 +25,7 @@ import io.ballerina.compiler.syntax.tree.MappingConstructorExpressionNode;
 import io.ballerina.compiler.syntax.tree.ModulePartNode;
 import io.ballerina.compiler.syntax.tree.SpecificFieldNode;
 import io.ballerina.projects.Document;
+import io.ballerina.scan.IssueDetails;
 import io.ballerina.scan.Reporter;
 import io.ballerina.tools.diagnostics.Location;
 
@@ -58,6 +59,7 @@ public class JwtFunctionContext {
     private final Document document;
     private final SemanticModel semanticModel;
     private final String functionName;
+    private final String functionReference;
     private final Location functionLocation;
     private final MappingConstructorExpressionNode configRecord;
 
@@ -78,6 +80,7 @@ public class JwtFunctionContext {
         this.document = document;
         this.semanticModel = semanticModel;
         this.functionName = functionName;
+        this.functionReference = ScanToolCompatibility.code(functionCall.functionName());
         this.functionLocation = functionCall.location();
         this.configRecord = resolveConfigRecord(functionCall, functionName, siblingModuleParts);
     }
@@ -114,6 +117,15 @@ public class JwtFunctionContext {
      */
     public String getFunctionName() {
         return this.functionName;
+    }
+
+    /**
+     * The function as the call names it, such as {@code jwt:validate}, to quote in a message or a hint.
+     *
+     * @return the called function's reference
+     */
+    public String getFunctionReference() {
+        return this.functionReference;
     }
 
     /**
@@ -213,12 +225,27 @@ public class JwtFunctionContext {
     }
 
     /**
-     * Report an issue against this call.
+     * Report an issue against this call, with a message and a hint that each quote a piece of code.
+     * <p>
+     * The scan tool sets each only when its code can be quoted; otherwise the issue uses the one of its rule in
+     * {@code rules.json}. A scan tool older than 1.0.0 takes neither, so the issue then uses both of its rule.
      *
-     * @param location the location to report at
-     * @param ruleId   the rule reporting the issue
+     * @param location      the location to report at
+     * @param ruleId        the rule reporting the issue
+     * @param messageFormat the message, with a {@code %s} for its code
+     * @param messageCode   the code the message quotes
+     * @param hintFormat    the hint, with a {@code %s} for its code
+     * @param hintCode      the code the hint quotes
      */
-    public void reportIssue(Location location, int ruleId) {
-        this.reporter.reportIssue(this.document, location, ruleId);
+    public void reportIssue(Location location, int ruleId, String messageFormat, String messageCode,
+                            String hintFormat, String hintCode) {
+        if (!ScanToolCompatibility.supportsIssueDetails()) {
+            this.reporter.reportIssue(this.document, location, ruleId);
+            return;
+        }
+        this.reporter.reportIssue(this.document, location, ruleId, IssueDetails.builder()
+                .message(messageFormat, messageCode)
+                .hint(hintFormat, hintCode)
+                .build());
     }
 }

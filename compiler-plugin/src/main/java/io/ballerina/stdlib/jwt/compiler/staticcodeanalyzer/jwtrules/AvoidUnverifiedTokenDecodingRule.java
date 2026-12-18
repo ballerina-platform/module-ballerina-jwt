@@ -37,9 +37,15 @@ import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtRule.AVOID_
  */
 public class AvoidUnverifiedTokenDecodingRule implements JwtFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` reads the token without verifying its signature, issuer, audience or expiry.";
+    private static final String HINT =
+            "Validate the token with `jwt:validate` before trusting the payload that `%s` returns.";
+
     @Override
     public void analyze(JwtFunctionContext context) {
-        context.reportIssue(context.getFunctionLocation(), getRuleId());
+        String function = context.getFunctionReference();
+        context.reportIssue(context.getFunctionLocation(), getRuleId(), MESSAGE, function, HINT, function);
     }
 
     @Override

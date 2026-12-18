@@ -19,6 +19,7 @@
 package io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.jwtrules;
 
 import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtFunctionContext;
+import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import java.math.BigDecimal;
 
@@ -37,6 +38,10 @@ import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtRule.AVOID_
  */
 public class AvoidLargeClockSkewRule implements JwtFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` allows a clock skew larger than five minutes.";
+    private static final String HINT =
+            "Reduce `%s` to cover only the clock drift between systems.";
     private static final BigDecimal MAX_CLOCK_SKEW_SECONDS = BigDecimal.valueOf(300);
 
     @Override
@@ -44,7 +49,10 @@ public class AvoidLargeClockSkewRule implements JwtFunctionRule {
         context.getConfigField(CLOCK_SKEW).ifPresent(clockSkew -> clockSkew.valueExpr()
                 .flatMap(context::getNumericValue)
                 .filter(seconds -> seconds.compareTo(MAX_CLOCK_SKEW_SECONDS) > 0)
-                .ifPresent(seconds -> context.reportIssue(clockSkew.location(), getRuleId())));
+                .ifPresent(seconds -> {
+                    String field = ScanToolCompatibility.code(clockSkew);
+                    context.reportIssue(clockSkew.location(), getRuleId(), MESSAGE, field, HINT, field);
+                }));
     }
 
     @Override
