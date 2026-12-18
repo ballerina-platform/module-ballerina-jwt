@@ -20,6 +20,7 @@ package io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.jwtrules;
 
 import io.ballerina.compiler.syntax.tree.SpecificFieldNode;
 import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtFunctionContext;
+import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import java.util.Optional;
 
@@ -43,6 +44,12 @@ import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtRule.AVOID_
  */
 public class AvoidDisabledJwksTlsRule implements JwtFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` disables TLS certificate validation on the JWKS endpoint client.";
+    private static final String HINT =
+            "Replace `%s` with a `cert` that trusts the JWKS endpoint, or remove the `secureSocket` to use the "
+                    + "default trust store.";
+
     @Override
     public void analyze(JwtFunctionContext context) {
         Optional<SpecificFieldNode> disable = context
@@ -52,7 +59,8 @@ public class AvoidDisabledJwksTlsRule implements JwtFunctionRule {
             return;
         }
         if (context.getBooleanValue(disable.get().valueExpr().get()).orElse(false)) {
-            context.reportIssue(disable.get().location(), getRuleId());
+            String field = ScanToolCompatibility.code(disable.get());
+            context.reportIssue(disable.get().location(), getRuleId(), MESSAGE, field, HINT, field);
         }
     }
 

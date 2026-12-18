@@ -2,161 +2,335 @@
   {
     "location": {
       "filePath": "large_clock_skew.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
       "startOffset": 742,
-      "length": 6
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
       "id": "ballerina:3",
       "numericId": 3,
-      "description": "Non isolated public function",
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule5/large_clock_skew.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal",
+    "message": "Public function `inlineLargeClockSkew` is not `isolated`.",
+    "hint": "Mark function `inlineLargeClockSkew` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "801d91f23035ef95912c0a23aeda9a98:1"
+    }
   },
   {
     "location": {
       "filePath": "large_clock_skew.bal",
-      "startLine": 31,
-      "endLine": 31,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1093,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule5/large_clock_skew.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal"
-  },
-  {
-    "location": {
-      "filePath": "large_clock_skew.bal",
-      "startLine": 43,
-      "endLine": 43,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1415,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule5/large_clock_skew.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal"
-  },
-  {
-    "location": {
-      "filePath": "large_clock_skew.bal",
-      "startLine": 54,
-      "endLine": 54,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1732,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule5/large_clock_skew.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal"
-  },
-  {
-    "location": {
-      "filePath": "large_clock_skew.bal",
-      "startLine": 68,
-      "endLine": 68,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 2101,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule5/large_clock_skew.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal"
-  },
-  {
-    "location": {
-      "filePath": "large_clock_skew.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 8,
-      "endColumn": 23,
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 9,
+      "endColumn": 24,
       "startOffset": 921,
-      "length": 15
+      "length": 15,
+      "snippet": "clockSkew: 3600"
     },
     "rule": {
       "id": "ballerina/jwt:5",
       "numericId": 5,
+      "name": "JSON Web Tokens should not be validated with a large clock skew",
       "description": "A JSON Web Token is validated with a clock skew allowance that is larger than necessary.",
+      "details": "Clock skew is applied to both ends of the expiry check, so a large clock skew allowance silently extends the effective lifetime of every token that is validated, including tokens that should already have expired.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-5",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "session-management"
+      ],
+      "standards": {
+        "cwe": [
+          613
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule5/large_clock_skew.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal",
+    "message": "`clockSkew: 3600` allows a clock skew larger than five minutes.",
+    "hint": "Reduce `clockSkew: 3600` to cover only the clock drift between systems.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "bb97ae051b624a5434d3592c49533cb4:1"
+    }
   },
   {
     "location": {
       "filePath": "large_clock_skew.bal",
-      "startLine": 58,
-      "endLine": 58,
-      "startColumn": 8,
-      "endColumn": 23,
+      "startLine": 32,
+      "endLine": 32,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1093,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/large_clock_skew.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal",
+    "message": "Public function `smallClockSkew` is not `isolated`.",
+    "hint": "Mark function `smallClockSkew` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "3660d9f7683a63fdca5c7abedc709aed:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "large_clock_skew.bal",
+      "startLine": 44,
+      "endLine": 44,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1415,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/large_clock_skew.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal",
+    "message": "Public function `defaultClockSkew` is not `isolated`.",
+    "hint": "Mark function `defaultClockSkew` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "baa5ab8a93e94d0a706aa6e3e077f584:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "large_clock_skew.bal",
+      "startLine": 55,
+      "endLine": 55,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1732,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/large_clock_skew.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal",
+    "message": "Public function `suffixedLargeClockSkew` is not `isolated`.",
+    "hint": "Mark function `suffixedLargeClockSkew` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "becbbd0cc717484e3e6336c826586b40:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "large_clock_skew.bal",
+      "startLine": 59,
+      "endLine": 59,
+      "startColumn": 9,
+      "endColumn": 24,
       "startOffset": 1913,
-      "length": 15
+      "length": 15,
+      "snippet": "clockSkew: 301d"
     },
     "rule": {
       "id": "ballerina/jwt:5",
       "numericId": 5,
+      "name": "JSON Web Tokens should not be validated with a large clock skew",
       "description": "A JSON Web Token is validated with a clock skew allowance that is larger than necessary.",
+      "details": "Clock skew is applied to both ends of the expiry check, so a large clock skew allowance silently extends the effective lifetime of every token that is validated, including tokens that should already have expired.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-5",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "session-management"
+      ],
+      "standards": {
+        "cwe": [
+          613
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule5/large_clock_skew.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal",
+    "message": "`clockSkew: 301d` allows a clock skew larger than five minutes.",
+    "hint": "Reduce `clockSkew: 301d` to cover only the clock drift between systems.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7e3dd1e8da7c3dab44a9934291690e0c:1"
+    }
   },
   {
     "location": {
       "filePath": "large_clock_skew.bal",
-      "startLine": 72,
-      "endLine": 72,
-      "startColumn": 8,
-      "endColumn": 40,
+      "startLine": 69,
+      "endLine": 69,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 2101,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule5/large_clock_skew.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal",
+    "message": "Public function `constantLargeClockSkew` is not `isolated`.",
+    "hint": "Mark function `constantLargeClockSkew` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a1610dc113f6d947dfad5a71923fc3bd:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "large_clock_skew.bal",
+      "startLine": 73,
+      "endLine": 73,
+      "startColumn": 9,
+      "endColumn": 41,
       "startOffset": 2282,
-      "length": 32
+      "length": 32,
+      "snippet": "clockSkew: CONSTANT_SKEW_SECONDS"
     },
     "rule": {
       "id": "ballerina/jwt:5",
       "numericId": 5,
+      "name": "JSON Web Tokens should not be validated with a large clock skew",
       "description": "A JSON Web Token is validated with a clock skew allowance that is larger than necessary.",
+      "details": "Clock skew is applied to both ends of the expiry check, so a large clock skew allowance silently extends the effective lifetime of every token that is validated, including tokens that should already have expired.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-5",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "session-management"
+      ],
+      "standards": {
+        "cwe": [
+          613
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule5/large_clock_skew.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule5/large_clock_skew.bal",
+    "message": "`clockSkew: CONSTANT_SKEW_SECONDS` allows a clock skew larger than five minutes.",
+    "hint": "Reduce `clockSkew: CONSTANT_SKEW_SECONDS` to cover only the clock drift between systems.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "4a92127b385c9f74468e257b0e41f5cd:1"
+    }
   }
 ]

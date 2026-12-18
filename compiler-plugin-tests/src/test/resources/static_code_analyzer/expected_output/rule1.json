@@ -2,561 +2,1219 @@
   {
     "location": {
       "filePath": "constant_reference_algorithm.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 790,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/constant_reference_algorithm.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal"
-  },
-  {
-    "location": {
-      "filePath": "constant_reference_algorithm.bal",
-      "startLine": 33,
-      "endLine": 33,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1072,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/constant_reference_algorithm.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal"
-  },
-  {
-    "location": {
-      "filePath": "constant_reference_algorithm.bal",
-      "startLine": 44,
-      "endLine": 44,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1362,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/constant_reference_algorithm.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal"
-  },
-  {
-    "location": {
-      "filePath": "function_named_arg_capture_pattern.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 668,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/function_named_arg_capture_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_capture_pattern.bal"
-  },
-  {
-    "location": {
-      "filePath": "function_named_arg_list_pattern.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 667,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/function_named_arg_list_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_list_pattern.bal"
-  },
-  {
-    "location": {
-      "filePath": "function_pos_arg_capture_pattern.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 667,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/function_pos_arg_capture_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_capture_pattern.bal"
-  },
-  {
-    "location": {
-      "filePath": "function_pos_arg_list_pattern.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 667,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/function_pos_arg_list_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_list_pattern.bal"
-  },
-  {
-    "location": {
-      "filePath": "inline_named_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 667,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/inline_named_arg.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_named_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "inline_pos_arg.bal",
-      "startLine": 18,
-      "endLine": 18,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 667,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/inline_pos_arg.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_pos_arg.bal"
-  },
-  {
-    "location": {
-      "filePath": "module_named_arg_capture_pattern.bal",
-      "startLine": 26,
-      "endLine": 26,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 834,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/module_named_arg_capture_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_capture_pattern.bal"
-  },
-  {
-    "location": {
-      "filePath": "module_named_arg_list_pattern.bal",
-      "startLine": 28,
-      "endLine": 28,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 867,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/module_named_arg_list_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_list_pattern.bal"
-  },
-  {
-    "location": {
-      "filePath": "module_pos_arg_capture_pattern.bal",
-      "startLine": 26,
-      "endLine": 26,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 832,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/module_pos_arg_capture_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_capture_pattern.bal"
-  },
-  {
-    "location": {
-      "filePath": "module_pos_arg_list_pattern.bal",
-      "startLine": 28,
-      "endLine": 28,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 865,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/module_pos_arg_list_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_list_pattern.bal"
-  },
-  {
-    "location": {
-      "filePath": "string_literal_algorithm.bal",
-      "startLine": 26,
-      "endLine": 26,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 891,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/string_literal_algorithm.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/string_literal_algorithm.bal"
-  },
-  {
-    "location": {
-      "filePath": "constant_reference_algorithm.bal",
       "startLine": 23,
-      "endLine": 29,
-      "startColumn": 21,
-      "endColumn": 6,
+      "endLine": 23,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 790,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/constant_reference_algorithm.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal",
+    "message": "Public function `aliasedConstantAlgorithm` is not `isolated`.",
+    "hint": "Mark function `aliasedConstantAlgorithm` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e06536c9d71fd33c80e3bdc8d945cf7a:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "constant_reference_algorithm.bal",
+      "startLine": 24,
+      "endLine": 30,
+      "startColumn": 22,
+      "endColumn": 7,
       "startOffset": 871,
-      "length": 143
+      "length": 143,
+      "snippet": "myjwt:issue({\n        issuer: \"ballerina\",\n        expTime: 3600,\n        signatureConfig: {\n            algorithm: myjwt:NONE\n        }\n    })"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/constant_reference_algorithm.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal",
+    "message": "The token is issued with `myjwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `myjwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "06e03728efe2924e211dc10c0e36dc87:1"
+    }
   },
   {
     "location": {
       "filePath": "constant_reference_algorithm.bal",
       "startLine": 34,
-      "endLine": 40,
-      "startColumn": 21,
-      "endColumn": 6,
+      "endLine": 34,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1072,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/constant_reference_algorithm.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal",
+    "message": "Public function `localConstantAlgorithm` is not `isolated`.",
+    "hint": "Mark function `localConstantAlgorithm` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "fe3e001f9fbef1faf560e9a594821997:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "constant_reference_algorithm.bal",
+      "startLine": 35,
+      "endLine": 41,
+      "startColumn": 22,
+      "endColumn": 7,
       "startOffset": 1151,
-      "length": 147
+      "length": 147,
+      "snippet": "myjwt:issue({\n        issuer: \"ballerina\",\n        expTime: 3600,\n        signatureConfig: {\n            algorithm: NONE_ALGORITHM\n        }\n    })"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/constant_reference_algorithm.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal",
+    "message": "The token is issued with `NONE_ALGORITHM`, which leaves it unsigned.",
+    "hint": "Replace `NONE_ALGORITHM` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "06e03728efe2924e211dc10c0e36dc87:2"
+    }
+  },
+  {
+    "location": {
+      "filePath": "constant_reference_algorithm.bal",
+      "startLine": 45,
+      "endLine": 45,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1362,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/constant_reference_algorithm.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal",
+    "message": "Public function `strongConstantAlgorithm` is not `isolated`.",
+    "hint": "Mark function `strongConstantAlgorithm` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "33f7274f89da902cbc7ec6f9d57a0185:1"
+    }
   },
   {
     "location": {
       "filePath": "function_named_arg_capture_pattern.bal",
-      "startLine": 27,
-      "endLine": 27,
-      "startColumn": 21,
-      "endColumn": 59,
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 668,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/function_named_arg_capture_pattern.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_capture_pattern.bal",
+    "message": "Public function `functionNamedArgCapturePattern` is not `isolated`.",
+    "hint": "Mark function `functionNamedArgCapturePattern` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9674ecf1c93a14d5efeb77a0bc0ddc12:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "function_named_arg_capture_pattern.bal",
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 22,
+      "endColumn": 60,
       "startOffset": 922,
-      "length": 38
+      "length": 38,
+      "snippet": "jwt:issue(issuerConfig = issuerConfig)"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/function_named_arg_capture_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_capture_pattern.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_capture_pattern.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "1b0db1821fc95da3b5bc9828cbc61348:1"
+    }
   },
   {
     "location": {
       "filePath": "function_named_arg_list_pattern.bal",
-      "startLine": 29,
-      "endLine": 29,
-      "startColumn": 21,
-      "endColumn": 59,
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 667,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/function_named_arg_list_pattern.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_list_pattern.bal",
+    "message": "Public function `functionNamedArgListPattern` is not `isolated`.",
+    "hint": "Mark function `functionNamedArgListPattern` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b3f5f8eb012fc728386c91e380ccc104:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "function_named_arg_list_pattern.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 22,
+      "endColumn": 60,
       "startOffset": 962,
-      "length": 38
+      "length": 38,
+      "snippet": "jwt:issue(issuerConfig = issuerConfig)"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/function_named_arg_list_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_list_pattern.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_list_pattern.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "3d2bf8f70c6aa60d0ad46d865dd15070:1"
+    }
   },
   {
     "location": {
       "filePath": "function_pos_arg_capture_pattern.bal",
-      "startLine": 27,
-      "endLine": 27,
-      "startColumn": 21,
-      "endColumn": 44,
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 667,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/function_pos_arg_capture_pattern.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_capture_pattern.bal",
+    "message": "Public function `functionPosArgCapturePattern` is not `isolated`.",
+    "hint": "Mark function `functionPosArgCapturePattern` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7a69e9a9b0b3225d7c1685dc2a9ea784:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "function_pos_arg_capture_pattern.bal",
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 22,
+      "endColumn": 45,
       "startOffset": 919,
-      "length": 23
+      "length": 23,
+      "snippet": "jwt:issue(issuerConfig)"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/function_pos_arg_capture_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_capture_pattern.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_capture_pattern.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "28d84c4006d056f341d8a58292a5e5a7:1"
+    }
   },
   {
     "location": {
       "filePath": "function_pos_arg_list_pattern.bal",
-      "startLine": 29,
-      "endLine": 29,
-      "startColumn": 21,
-      "endColumn": 44,
+      "startLine": 19,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 667,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/function_pos_arg_list_pattern.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_list_pattern.bal",
+    "message": "Public function `functionPosArgListPattern` is not `isolated`.",
+    "hint": "Mark function `functionPosArgListPattern` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "dcb54063761e148822afd36e631b67c4:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "function_pos_arg_list_pattern.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 22,
+      "endColumn": 45,
       "startOffset": 960,
-      "length": 23
+      "length": 23,
+      "snippet": "jwt:issue(issuerConfig)"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/function_pos_arg_list_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_list_pattern.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_list_pattern.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ae60c1d0ee59725b902c80dcb12a617e:1"
+    }
   },
   {
     "location": {
       "filePath": "inline_named_arg.bal",
       "startLine": 19,
-      "endLine": 25,
-      "startColumn": 21,
-      "endColumn": 14,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 667,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/inline_named_arg.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_named_arg.bal",
+    "message": "Public function `inlineNamedArg` is not `isolated`.",
+    "hint": "Mark function `inlineNamedArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "1119127da2b1b4dc6001f94ee7cc38b3:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "inline_named_arg.bal",
+      "startLine": 20,
+      "endLine": 26,
+      "startColumn": 22,
+      "endColumn": 15,
       "startOffset": 738,
-      "length": 202
+      "length": 202,
+      "snippet": "jwt:issue(issuerConfig = {\n                issuer: \"ballerina\",\n                expTime: 3600,\n                signatureConfig: {\n                    algorithm: jwt:NONE\n                }\n            })"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/inline_named_arg.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_named_arg.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_named_arg.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a8e7a98ddca3ab580721f8510a6de610:1"
+    }
   },
   {
     "location": {
       "filePath": "inline_pos_arg.bal",
       "startLine": 19,
-      "endLine": 25,
-      "startColumn": 21,
-      "endColumn": 6,
+      "endLine": 19,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 667,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/inline_pos_arg.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_pos_arg.bal",
+    "message": "Public function `inlinePosArg` is not `isolated`.",
+    "hint": "Mark function `inlinePosArg` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "90f4fcf9b050d202b70e2a4e51f014f3:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "inline_pos_arg.bal",
+      "startLine": 20,
+      "endLine": 26,
+      "startColumn": 22,
+      "endColumn": 7,
       "startOffset": 736,
-      "length": 139
+      "length": 139,
+      "snippet": "jwt:issue({\n        issuer: \"ballerina\",\n        expTime: 3600,\n        signatureConfig: {\n            algorithm: jwt:NONE\n        }\n    })"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/inline_pos_arg.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_pos_arg.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_pos_arg.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "c4716f388a2d8105557500f536887c5c:1"
+    }
   },
   {
     "location": {
       "filePath": "module_named_arg_capture_pattern.bal",
       "startLine": 27,
       "endLine": 27,
-      "startColumn": 21,
-      "endColumn": 87,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 834,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/module_named_arg_capture_pattern.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_capture_pattern.bal",
+    "message": "Public function `moduleNamedArgCapturePattern` is not `isolated`.",
+    "hint": "Mark function `moduleNamedArgCapturePattern` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "58bee38c4658e445033e7a42900aafe2:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "module_named_arg_capture_pattern.bal",
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 22,
+      "endColumn": 88,
       "startOffset": 919,
-      "length": 66
+      "length": 66,
+      "snippet": "jwt:issue(issuerConfig = issuerConfigModuleNamedArgCapturePattern)"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/module_named_arg_capture_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_capture_pattern.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_capture_pattern.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "374968e0a342d83c6f3459e079be5958:1"
+    }
   },
   {
     "location": {
       "filePath": "module_named_arg_list_pattern.bal",
       "startLine": 29,
       "endLine": 29,
-      "startColumn": 21,
-      "endColumn": 84,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 867,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/module_named_arg_list_pattern.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_list_pattern.bal",
+    "message": "Public function `moduleNamedArgListPattern` is not `isolated`.",
+    "hint": "Mark function `moduleNamedArgListPattern` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "7d572833d51e50c8f8f689e517297fd7:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "module_named_arg_list_pattern.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 22,
+      "endColumn": 85,
       "startOffset": 949,
-      "length": 63
+      "length": 63,
+      "snippet": "jwt:issue(issuerConfig = issuerConfigModuleNamedArgListPattern)"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/module_named_arg_list_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_list_pattern.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_list_pattern.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "d2f062ff257e9308288a2ce1f30b2c0e:1"
+    }
   },
   {
     "location": {
       "filePath": "module_pos_arg_capture_pattern.bal",
       "startLine": 27,
       "endLine": 27,
-      "startColumn": 21,
-      "endColumn": 70,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 832,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/module_pos_arg_capture_pattern.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_capture_pattern.bal",
+    "message": "Public function `modulePosArgCapturePattern` is not `isolated`.",
+    "hint": "Mark function `modulePosArgCapturePattern` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "53a63135161db1a5a7e70583a99e80ef:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "module_pos_arg_capture_pattern.bal",
+      "startLine": 28,
+      "endLine": 28,
+      "startColumn": 22,
+      "endColumn": 71,
       "startOffset": 915,
-      "length": 49
+      "length": 49,
+      "snippet": "jwt:issue(issuerConfigModulePosArgCapturePattern)"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/module_pos_arg_capture_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_capture_pattern.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_capture_pattern.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e8bcd3ee0abd4d9493345576310b2394:1"
+    }
   },
   {
     "location": {
       "filePath": "module_pos_arg_list_pattern.bal",
       "startLine": 29,
       "endLine": 29,
-      "startColumn": 21,
-      "endColumn": 67,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 865,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/module_pos_arg_list_pattern.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_list_pattern.bal",
+    "message": "Public function `modulePosArgListPattern` is not `isolated`.",
+    "hint": "Mark function `modulePosArgListPattern` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "f06bfbb71d7ed1d4c9ae9b6fba0b75bb:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "module_pos_arg_list_pattern.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 22,
+      "endColumn": 68,
       "startOffset": 945,
-      "length": 46
+      "length": 46,
+      "snippet": "jwt:issue(issuerConfigModulePosArgListPattern)"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/module_pos_arg_list_pattern.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_list_pattern.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_list_pattern.bal",
+    "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "eccfbb8329f5a8686da5aef997443210:1"
+    }
   },
   {
     "location": {
       "filePath": "string_literal_algorithm.bal",
-      "startLine": 19,
-      "endLine": 24,
-      "startColumn": 49,
-      "endColumn": 2,
+      "startLine": 20,
+      "endLine": 25,
+      "startColumn": 50,
+      "endColumn": 3,
       "startOffset": 799,
-      "length": 89
+      "length": 89,
+      "snippet": "jwt:issue({\n    issuer: \"wso2\",\n    signatureConfig: {\n        algorithm: \"none\"\n    }\n})"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/string_literal_algorithm.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/string_literal_algorithm.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/string_literal_algorithm.bal",
+    "message": "The token is issued with `\"none\"`, which leaves it unsigned.",
+    "hint": "Replace `\"none\"` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "1d5f88faff2ba3044f66663d64d70ace:1"
+    }
   },
   {
     "location": {
       "filePath": "string_literal_algorithm.bal",
       "startLine": 27,
-      "endLine": 32,
-      "startColumn": 21,
-      "endColumn": 6,
+      "endLine": 27,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 891,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/string_literal_algorithm.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/string_literal_algorithm.bal",
+    "message": "Public function `functionLevelStringLiteralAlgorithm` is not `isolated`.",
+    "hint": "Mark function `functionLevelStringLiteralAlgorithm` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ddc3606a168d35aebbee43faa165c0d3:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "string_literal_algorithm.bal",
+      "startLine": 28,
+      "endLine": 33,
+      "startColumn": 22,
+      "endColumn": 7,
       "startOffset": 983,
-      "length": 109
+      "length": 109,
+      "snippet": "jwt:issue({\n        issuer: \"wso2\",\n        signatureConfig: {\n            algorithm: \"none\"\n        }\n    })"
     },
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
+      "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
+      "severity": "HIGH",
+      "tags": [
+        "jwt",
+        "crypto"
+      ],
+      "standards": {
+        "cwe": [
+          327,
+          347
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/string_literal_algorithm.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/string_literal_algorithm.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/string_literal_algorithm.bal",
+    "message": "The token is issued with `\"none\"`, which leaves it unsigned.",
+    "hint": "Replace `\"none\"` with a strong signature algorithm, such as `RS256`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "ee3d576975911fe6bbd1e0097e65ac58:1"
+    }
   }
 ]

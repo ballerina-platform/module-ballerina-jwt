@@ -38,13 +38,19 @@ import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtRule.ENSURE
  */
 public class EnsureIssuerAndAudienceValidationRule implements JwtFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` validates the token without checking both its issuer and its audience.";
+    private static final String HINT =
+            "Set the `issuer` and the `audience` that `%s` should expect.";
+
     @Override
     public void analyze(JwtFunctionContext context) {
         // One report per configuration: the defect is the missing check, and naming both fields twice on a record
         // that omits both says nothing more than naming it once.
         for (String field : List.of(ISSUER, AUDIENCE)) {
             if (context.getConfigField(field).isEmpty()) {
-                context.reportIssue(context.getFunctionLocation(), getRuleId());
+                String function = context.getFunctionReference();
+                context.reportIssue(context.getFunctionLocation(), getRuleId(), MESSAGE, function, HINT, function);
                 return;
             }
         }

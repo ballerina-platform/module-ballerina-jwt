@@ -2,221 +2,469 @@
   {
     "location": {
       "filePath": "long_expiry.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
       "startOffset": 738,
-      "length": 6
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
       "id": "ballerina:3",
       "numericId": 3,
-      "description": "Non isolated public function",
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "Public function `inlineLongExpiry` is not `isolated`.",
+    "hint": "Mark function `inlineLongExpiry` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "2ee6b99c86126ef3750f15804cd262a3:1"
+    }
   },
   {
     "location": {
       "filePath": "long_expiry.bal",
-      "startLine": 46,
-      "endLine": 46,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1347,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
-  },
-  {
-    "location": {
-      "filePath": "long_expiry.bal",
-      "startLine": 51,
-      "endLine": 51,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1501,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
-  },
-  {
-    "location": {
-      "filePath": "long_expiry.bal",
-      "startLine": 66,
-      "endLine": 66,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1882,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
-  },
-  {
-    "location": {
-      "filePath": "long_expiry.bal",
-      "startLine": 83,
-      "endLine": 83,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 2302,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
-  },
-  {
-    "location": {
-      "filePath": "shadowed_config.bal",
-      "startLine": 31,
-      "endLine": 31,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 999,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule4/shadowed_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/shadowed_config.bal"
-  },
-  {
-    "location": {
-      "filePath": "long_expiry.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 8,
-      "endColumn": 23,
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 9,
+      "endColumn": 24,
       "startOffset": 886,
-      "length": 15
+      "length": 15,
+      "snippet": "expTime: 604800"
     },
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
+      "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "session-management"
+      ],
+      "standards": {
+        "cwe": [
+          613
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "`expTime: 604800` gives the token an expiry time longer than a day.",
+    "hint": "Shorten `expTime: 604800` to what the use case needs, and refresh tokens for longer sessions.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "02e1674b98690fd68b5fb5ca26dccdf3:1"
+    }
   },
   {
     "location": {
       "filePath": "long_expiry.bal",
-      "startLine": 37,
-      "endLine": 37,
-      "startColumn": 4,
-      "endColumn": 20,
+      "startLine": 38,
+      "endLine": 38,
+      "startColumn": 5,
+      "endColumn": 21,
       "startOffset": 1194,
-      "length": 16
+      "length": 16,
+      "snippet": "expTime: 2592000"
     },
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
+      "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "session-management"
+      ],
+      "standards": {
+        "cwe": [
+          613
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "`expTime: 2592000` gives the token an expiry time longer than a day.",
+    "hint": "Shorten `expTime: 2592000` to what the use case needs, and refresh tokens for longer sessions.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "8316d5c00217a2b09ae1daaeb31ae0c2:1"
+    }
   },
   {
     "location": {
       "filePath": "long_expiry.bal",
-      "startLine": 70,
-      "endLine": 70,
-      "startColumn": 8,
-      "endColumn": 23,
+      "startLine": 47,
+      "endLine": 47,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1347,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule4/long_expiry.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "Public function `moduleVariableLongExpiry` is not `isolated`.",
+    "hint": "Mark function `moduleVariableLongExpiry` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "376bc6a6caa070521a8185bf4d849029:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "long_expiry.bal",
+      "startLine": 52,
+      "endLine": 52,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1501,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule4/long_expiry.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "Public function `shortExpiry` is not `isolated`.",
+    "hint": "Mark function `shortExpiry` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "51461ad844f0566a373eb491d9b92e96:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "long_expiry.bal",
+      "startLine": 67,
+      "endLine": 67,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1882,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule4/long_expiry.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "Public function `suffixedLongExpiry` is not `isolated`.",
+    "hint": "Mark function `suffixedLongExpiry` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "62d405bbfd235cefacd594662c73b93f:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "long_expiry.bal",
+      "startLine": 71,
+      "endLine": 71,
+      "startColumn": 9,
+      "endColumn": 24,
       "startOffset": 2032,
-      "length": 15
+      "length": 15,
+      "snippet": "expTime: 86401d"
     },
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
+      "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "session-management"
+      ],
+      "standards": {
+        "cwe": [
+          613
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "`expTime: 86401d` gives the token an expiry time longer than a day.",
+    "hint": "Shorten `expTime: 86401d` to what the use case needs, and refresh tokens for longer sessions.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "54edb604a3108420c498c4b79edc83d3:1"
+    }
   },
   {
     "location": {
       "filePath": "long_expiry.bal",
-      "startLine": 87,
-      "endLine": 87,
-      "startColumn": 8,
-      "endColumn": 40,
+      "startLine": 84,
+      "endLine": 84,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 2302,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule4/long_expiry.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "Public function `constantLongExpiry` is not `isolated`.",
+    "hint": "Mark function `constantLongExpiry` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "0c4a96725d6a2bf4399db213fbb00ff5:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "long_expiry.bal",
+      "startLine": 88,
+      "endLine": 88,
+      "startColumn": 9,
+      "endColumn": 41,
       "startOffset": 2452,
-      "length": 32
+      "length": 32,
+      "snippet": "expTime: CONSTANT_EXPIRY_SECONDS"
     },
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
+      "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "session-management"
+      ],
+      "standards": {
+        "cwe": [
+          613
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule4/long_expiry.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/long_expiry.bal",
+    "message": "`expTime: CONSTANT_EXPIRY_SECONDS` gives the token an expiry time longer than a day.",
+    "hint": "Shorten `expTime: CONSTANT_EXPIRY_SECONDS` to what the use case needs, and refresh tokens for longer sessions.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "23471e0f7efc9a3e67fe0c8126d63f3f:1"
+    }
   },
   {
     "location": {
       "filePath": "shadowed_config.bal",
-      "startLine": 21,
-      "endLine": 21,
-      "startColumn": 4,
-      "endColumn": 19,
+      "startLine": 22,
+      "endLine": 22,
+      "startColumn": 5,
+      "endColumn": 20,
       "startOffset": 760,
-      "length": 15
+      "length": 15,
+      "snippet": "expTime: 604800"
     },
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
+      "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "session-management"
+      ],
+      "standards": {
+        "cwe": [
+          613
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule4/shadowed_config.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/shadowed_config.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/shadowed_config.bal",
+    "message": "`expTime: 604800` gives the token an expiry time longer than a day.",
+    "hint": "Shorten `expTime: 604800` to what the use case needs, and refresh tokens for longer sessions.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "c5daf02695f46a5834edcd0d181212e5:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "shadowed_config.bal",
+      "startLine": 32,
+      "endLine": 32,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 999,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule4/shadowed_config.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule4/shadowed_config.bal",
+    "message": "Public function `moduleConfigBeforeLocalShadow` is not `isolated`.",
+    "hint": "Mark function `moduleConfigBeforeLocalShadow` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e5d65f039be7d5d4db93079fe6c61d15:1"
+    }
   }
 ]

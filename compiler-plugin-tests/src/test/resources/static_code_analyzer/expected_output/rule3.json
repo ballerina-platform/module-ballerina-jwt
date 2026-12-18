@@ -2,101 +2,211 @@
   {
     "location": {
       "filePath": "no_issuer_or_audience.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 736,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/no_issuer_or_audience.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal"
-  },
-  {
-    "location": {
-      "filePath": "no_issuer_or_audience.bal",
-      "startLine": 29,
-      "endLine": 29,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1025,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/no_issuer_or_audience.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal"
-  },
-  {
-    "location": {
-      "filePath": "no_issuer_or_audience.bal",
-      "startLine": 39,
-      "endLine": 39,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1315,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule3/no_issuer_or_audience.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal"
-  },
-  {
-    "location": {
-      "filePath": "no_issuer_or_audience.bal",
       "startLine": 20,
-      "endLine": 25,
-      "startColumn": 26,
-      "endColumn": 6,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 736,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/no_issuer_or_audience.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal",
+    "message": "Public function `withoutIssuer` is not `isolated`.",
+    "hint": "Mark function `withoutIssuer` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "f6a7cb0120457e54acfabde505560ee6:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "no_issuer_or_audience.bal",
+      "startLine": 21,
+      "endLine": 26,
+      "startColumn": 27,
+      "endColumn": 7,
       "startOffset": 823,
-      "length": 140
+      "length": 140,
+      "snippet": "jwt:validate(token, {\n        audience: \"ballerina\",\n        signatureConfig: {\n            certFile: \"/path/to/public.crt\"\n        }\n    })"
     },
     "rule": {
       "id": "ballerina/jwt:3",
       "numericId": 3,
+      "name": "JSON Web Tokens should be validated against the expected issuer and audience",
       "description": "A JSON Web Token is validated without checking that the issuer and the audience match what the service expects.",
+      "details": "Validating a JSON Web Token without checking its issuer and audience allows a token that was issued by a different issuer, or intended for a different service, to be accepted here. This can let a token obtained from one service be replayed against another.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-3",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          287
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/no_issuer_or_audience.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal",
+    "message": "`jwt:validate` validates the token without checking both its issuer and its audience.",
+    "hint": "Set the `issuer` and the `audience` that `jwt:validate` should expect.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a694d2f3483a0a1bca18eb23242a350d:1"
+    }
   },
   {
     "location": {
       "filePath": "no_issuer_or_audience.bal",
       "startLine": 30,
-      "endLine": 35,
-      "startColumn": 26,
-      "endColumn": 6,
+      "endLine": 30,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1025,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/no_issuer_or_audience.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal",
+    "message": "Public function `withoutAudience` is not `isolated`.",
+    "hint": "Mark function `withoutAudience` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9b47e1a975068bfabcbbeec495a31de9:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "no_issuer_or_audience.bal",
+      "startLine": 31,
+      "endLine": 36,
+      "startColumn": 27,
+      "endColumn": 7,
       "startOffset": 1114,
-      "length": 133
+      "length": 133,
+      "snippet": "jwt:validate(token, {\n        issuer: \"wso2\",\n        signatureConfig: {\n            certFile: \"/path/to/public.crt\"\n        }\n    })"
     },
     "rule": {
       "id": "ballerina/jwt:3",
       "numericId": 3,
+      "name": "JSON Web Tokens should be validated against the expected issuer and audience",
       "description": "A JSON Web Token is validated without checking that the issuer and the audience match what the service expects.",
+      "details": "Validating a JSON Web Token without checking its issuer and audience allows a token that was issued by a different issuer, or intended for a different service, to be accepted here. This can let a token obtained from one service be replayed against another.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-3",
+      "severity": "MEDIUM",
+      "tags": [
+        "jwt",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          287
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "EASY",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule3/no_issuer_or_audience.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal",
+    "message": "`jwt:validate` validates the token without checking both its issuer and its audience.",
+    "hint": "Set the `issuer` and the `audience` that `jwt:validate` should expect.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "a694d2f3483a0a1bca18eb23242a350d:2"
+    }
+  },
+  {
+    "location": {
+      "filePath": "no_issuer_or_audience.bal",
+      "startLine": 40,
+      "endLine": 40,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1315,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule3/no_issuer_or_audience.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/no_issuer_or_audience.bal",
+    "message": "Public function `withIssuerAndAudience` is not `isolated`.",
+    "hint": "Mark function `withIssuerAndAudience` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "970a25165ea5f17c9943e0d9ca94b6e9:1"
+    }
   }
 ]

@@ -43,3 +43,4 @@ examples/**/Dependencies.toml
 load-tests/**/Dependencies.toml
 
 compiler-plugin-tests/**/target
+compiler-plugin-tests/**/Dependencies.toml

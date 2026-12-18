@@ -68,15 +68,18 @@ public class StaticCodeAnalyzerTest {
             JsonNode ruleNode = findRuleById(rulesArray, rule.getId());
             Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
             Assert.assertEquals(ruleNode.get("kind").asText(), VULNERABILITY.toString());
-            Assert.assertEquals(ruleNode.get("description").asText(), rule.getDescription());
             validateEnrichedRuleMetadata(ruleNode);
         }
     }
 
     private void validateEnrichedRuleMetadata(JsonNode ruleNode) {
         assertNonBlankText(ruleNode, "name");
+        assertNonBlankText(ruleNode, "description");
         assertNonBlankText(ruleNode, "severity");
         assertNonBlankText(ruleNode, "fullDescription");
+        assertNonBlankText(ruleNode, "message");
+        assertNonBlankText(ruleNode, "hint");
+        assertNonBlankText(ruleNode, "remediationEffort");
 
         JsonNode tags = ruleNode.get("tags");
         Assert.assertTrue(tags != null && tags.isArray() && !tags.isEmpty(), "tags should be a non-empty array");
@@ -119,22 +122,34 @@ public class StaticCodeAnalyzerTest {
         TestRunner testRunner = setupTestRunner(targetPackagePath, printStream);
         testRunner.performScan();
 
-        validateRules(testRunner.getRules());
+        validateRules(testRunner.getRules(), new ObjectMapper().readTree(Files.readString(JSON_RULES_FILE_PATH)));
         validateIssues(rule, testRunner.getIssues());
         validateOutput(console, targetPackageName);
 
         console.reset();
     }
 
-    private TestRunner setupTestRunner(Path targetPackagePath, PrintStream printStream) {
+    private TestRunner setupTestRunner(Path targetPackagePath, PrintStream printStream) throws IOException {
+        lockDependencies(targetPackagePath);
         Project project = BuildProject.load(getEnvironmentBuilder(), targetPackagePath);
         TestOptions options = TestOptions.builder(project).setOutputStream(printStream).build();
         return new TestRunner(options);
     }
 
-    private void validateRules(List<Rule> rules) {
+    // The scan tool refuses a package whose dependencies are not locked in Dependencies.toml
+    private static void lockDependencies(Path packagePath) throws IOException {
+        Files.deleteIfExists(packagePath.resolve("Dependencies.toml"));
+        Project project = BuildProject.load(getEnvironmentBuilder(), packagePath);
+        project.currentPackage().getResolution();
+        project.save();
+    }
+
+    private void validateRules(List<Rule> rules, JsonNode rulesArray) {
         for (JwtRule rule : JwtRule.values()) {
-            Assertions.assertRule(rules, "ballerina/jwt:" + rule.getId(), rule.getDescription(), VULNERABILITY);
+            JsonNode ruleNode = findRuleById(rulesArray, rule.getId());
+            Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
+            Assertions.assertRule(rules, "ballerina/jwt:" + rule.getId(), ruleNode.get("description").asText(),
+                    VULNERABILITY);
         }
     }
 

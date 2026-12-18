@@ -19,6 +19,7 @@
 package io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.jwtrules;
 
 import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtFunctionContext;
+import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import java.math.BigDecimal;
 
@@ -37,6 +38,10 @@ import static io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtRule.AVOID_
  */
 public class AvoidLongTokenExpiryRule implements JwtFunctionRule {
 
+    private static final String MESSAGE =
+            "`%s` gives the token an expiry time longer than a day.";
+    private static final String HINT =
+            "Shorten `%s` to what the use case needs, and refresh tokens for longer sessions.";
     private static final BigDecimal MAX_EXPIRY_SECONDS = BigDecimal.valueOf(86400);
 
     @Override
@@ -44,7 +49,10 @@ public class AvoidLongTokenExpiryRule implements JwtFunctionRule {
         context.getConfigField(EXP_TIME).ifPresent(expTime -> expTime.valueExpr()
                 .flatMap(context::getNumericValue)
                 .filter(seconds -> seconds.compareTo(MAX_EXPIRY_SECONDS) > 0)
-                .ifPresent(seconds -> context.reportIssue(expTime.location(), getRuleId())));
+                .ifPresent(seconds -> {
+                    String field = ScanToolCompatibility.code(expTime);
+                    context.reportIssue(expTime.location(), getRuleId(), MESSAGE, field, HINT, field);
+                }));
     }
 
     @Override

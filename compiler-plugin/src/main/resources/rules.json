@@ -2,11 +2,14 @@
   {
     "id": 1,
     "kind": "VULNERABILITY",
-    "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
     "severity": "HIGH",
+    "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
     "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
-    "fullDescription": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user. Use a strong signature algorithm and reject any token whose declared algorithm is not the one the service expects.",
+    "fullDescription": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
+    "message": "The token is signed or verified with a weak or unsuitable algorithm.",
+    "hint": "Sign the token with a strong signature algorithm, such as `RS256`.",
+    "remediationEffort": "EASY",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
     "tags": [
       "jwt",
       "crypto"
@@ -19,19 +22,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [4]
+          "categories": [
+            4
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/jwt;\n\njwt:IssuerConfig issuerConfig = {\n    issuer: \"ballerina\",\n    expTime: 3600,\n    signatureConfig: {\n        algorithm: jwt:NONE // Noncompliant\n    }\n};\n\nstring token = check jwt:issue(issuerConfig);\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Use a strong signing algorithm such as `RS256`, which signs with RSA and an SHA-256 hash.",
+          "code": "import ballerina/jwt;\n\njwt:IssuerConfig issuerConfig = {\n    issuer: \"ballerina\",\n    expTime: 3600,\n    signatureConfig: {\n        algorithm: jwt:RS256,\n        config: {\n            keyFile: \"private.key\"\n        }\n    }\n};\n\nstring token = check jwt:issue(issuerConfig);\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.10.0",
+        "library": "2.15.1"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 2,
     "kind": "VULNERABILITY",
-    "name": "Avoid validating JSON Web Tokens without a signature configuration",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-2",
     "severity": "HIGH",
+    "name": "JSON Web Tokens should not be validated without a signature configuration",
     "description": "A JSON Web Token is validated without a signature configuration, so its signature is never verified.",
-    "fullDescription": "Validating a JSON Web Token without a signature configuration means the token's signature is never cryptographically verified, so an attacker can submit a forged or tampered token with arbitrary claims and have it accepted as valid. Always provide a signature configuration, such as a certificate, a JWKS endpoint, or a trusted public key, when validating a token.",
+    "fullDescription": "Validating a JSON Web Token without a signature configuration means the token's signature is never cryptographically verified, so an attacker can submit a forged or tampered token with arbitrary claims and have it accepted as valid.",
+    "message": "The token is validated without a signature configuration, so its signature is never verified.",
+    "hint": "Provide a signature configuration, such as a certificate, a JWKS endpoint or a trusted public key.",
+    "remediationEffort": "MEDIUM",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-2",
     "tags": [
       "jwt",
       "authentication"
@@ -43,19 +76,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [7]
+          "categories": [
+            7
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, { // Noncompliant: no signature configuration\n    issuer: \"example-issuer\",\n    audience: \"ballerina\"\n});\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Configure the signature check with the trusted certificate, a JWKS endpoint, or a trust store.",
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, {\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    signatureConfig: {\n        certFile: \"/path/to/public.crt\"\n    }\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.10.0",
+        "library": "2.15.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 3,
     "kind": "VULNERABILITY",
-    "name": "Avoid validating JSON Web Tokens without checking the issuer and the audience",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-3",
     "severity": "MEDIUM",
+    "name": "JSON Web Tokens should be validated against the expected issuer and audience",
     "description": "A JSON Web Token is validated without checking that the issuer and the audience match what the service expects.",
-    "fullDescription": "Validating a JSON Web Token without checking its issuer and audience allows a token that was issued by a different issuer, or intended for a different service, to be accepted here. This can let a token obtained from one service be replayed against another. Always validate the issuer and the audience against the values the service expects.",
+    "fullDescription": "Validating a JSON Web Token without checking its issuer and audience allows a token that was issued by a different issuer, or intended for a different service, to be accepted here. This can let a token obtained from one service be replayed against another.",
+    "message": "The token is validated without checking both its issuer and its audience.",
+    "hint": "Validate the issuer and the audience against the values the service expects.",
+    "remediationEffort": "EASY",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-3",
     "tags": [
       "jwt",
       "authentication"
@@ -67,19 +130,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [7]
+          "categories": [
+            7
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, { // Noncompliant: issuer and audience are not checked\n    signatureConfig: {\n        certFile: \"/path/to/public.crt\"\n    }\n});\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Pin both the expected issuer and the audience the service is registered as.",
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, {\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    signatureConfig: {\n        certFile: \"/path/to/public.crt\"\n    }\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.10.0",
+        "library": "2.15.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 4,
     "kind": "VULNERABILITY",
-    "name": "Avoid issuing JSON Web Tokens with a long expiry time",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
     "severity": "MEDIUM",
+    "name": "JSON Web Tokens should not be issued with a long expiry time",
     "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
-    "fullDescription": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily. Keep the expiry time as short as the use case allows, and rely on a refresh mechanism for longer sessions.",
+    "fullDescription": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
+    "message": "The token is issued with an expiry time longer than a day.",
+    "hint": "Keep the expiry time as short as the use case allows, and rely on a refresh mechanism for longer sessions.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
     "tags": [
       "jwt",
       "session-management"
@@ -91,19 +184,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [7]
+          "categories": [
+            7
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/jwt;\n\nstring token = check jwt:issue({\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    expTime: 604800, // Noncompliant\n    signatureConfig: {\n        algorithm: jwt:RS256,\n        config: {keyFile: \"/path/to/private.key\"}\n    }\n});\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Issue short-lived tokens and let clients obtain a new one when it expires.",
+          "code": "import ballerina/jwt;\n\nstring token = check jwt:issue({\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    expTime: 300,\n    signatureConfig: {\n        algorithm: jwt:RS256,\n        config: {keyFile: \"/path/to/private.key\"}\n    }\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.10.0",
+        "library": "2.15.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 5,
     "kind": "VULNERABILITY",
-    "name": "Avoid validating JSON Web Tokens with a large clock skew",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-5",
     "severity": "MEDIUM",
+    "name": "JSON Web Tokens should not be validated with a large clock skew",
     "description": "A JSON Web Token is validated with a clock skew allowance that is larger than necessary.",
-    "fullDescription": "Clock skew is applied to both ends of the expiry check, so a large clock skew allowance silently extends the effective lifetime of every token that is validated, including tokens that should already have expired. Keep the clock skew allowance small, only large enough to cover genuine clock drift between systems.",
+    "fullDescription": "Clock skew is applied to both ends of the expiry check, so a large clock skew allowance silently extends the effective lifetime of every token that is validated, including tokens that should already have expired.",
+    "message": "The token is validated with a clock skew allowance larger than five minutes.",
+    "hint": "Keep the clock skew allowance only large enough to cover the clock drift between systems.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-5",
     "tags": [
       "jwt",
       "session-management"
@@ -115,19 +238,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [7]
+          "categories": [
+            7
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, {\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    clockSkew: 3600, // Noncompliant\n    signatureConfig: {certFile: \"/path/to/public.crt\"}\n});\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Keep the skew to what clock drift actually requires, and synchronise clocks rather than widening the window.",
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, {\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    clockSkew: 60,\n    signatureConfig: {certFile: \"/path/to/public.crt\"}\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.10.0",
+        "library": "2.15.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 6,
     "kind": "VULNERABILITY",
-    "name": "Avoid disabling TLS validation on the JWKS endpoint client",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-6",
     "severity": "HIGH",
+    "name": "TLS validation should not be disabled on the JWKS endpoint client",
     "description": "TLS certificate validation is disabled on the client used to fetch signing keys from a JWKS endpoint.",
-    "fullDescription": "Disabling TLS certificate validation on the client used to fetch signing keys from a JWKS endpoint allows an attacker in a position to intercept the connection to serve their own signing keys, defeating signature verification entirely and allowing forged tokens to be accepted. Keep certificate validation enabled on the JWKS endpoint client.",
+    "fullDescription": "Disabling TLS certificate validation on the client used to fetch signing keys from a JWKS endpoint allows an attacker in a position to intercept the connection to serve their own signing keys, defeating signature verification entirely and allowing forged tokens to be accepted.",
+    "message": "TLS certificate validation is disabled on the JWKS endpoint client.",
+    "hint": "Keep certificate validation enabled on the JWKS endpoint client.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-6",
     "tags": [
       "jwt",
       "tls"
@@ -140,19 +293,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [4]
+          "categories": [
+            4
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, {\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    signatureConfig: {\n        jwksConfig: {\n            url: \"https://idp.example.com/jwks\",\n            clientConfig: {\n                secureSocket: {disable: true} // Noncompliant\n            }\n        }\n    }\n});\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Leave TLS validation enabled and supply the certificate the keys endpoint presents.",
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, {\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    signatureConfig: {\n        jwksConfig: {\n            url: \"https://idp.example.com/jwks\",\n            clientConfig: {\n                secureSocket: {cert: \"/path/to/public.crt\"}\n            }\n        }\n    }\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.10.0",
+        "library": "2.15.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 7,
     "kind": "VULNERABILITY",
-    "name": "Avoid decoding JSON Web Tokens without verifying them",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-7",
     "severity": "LOW",
+    "name": "JSON Web Tokens should not be decoded without being verified",
     "description": "A JSON Web Token is decoded without verifying its signature, issuer, audience, or expiry.",
     "fullDescription": "Decoding a JSON Web Token without verifying it reads its header and payload without checking the signature, issuer, audience, or expiry, so any decision made from the decoded content is a decision made on attacker-supplied data. Reading a token's header to select a verification key, for example by its `kid`, before validating is legitimate, but the decoded payload should not be trusted until the token has been validated.",
+    "message": "The token is decoded without verifying its signature, issuer, audience or expiry.",
+    "hint": "Validate the token before trusting its decoded payload.",
+    "remediationEffort": "MEDIUM",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-7",
     "tags": [
       "jwt",
       "authentication"
@@ -165,9 +348,36 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [7]
+          "categories": [
+            7
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/jwt;\n\n[jwt:Header, jwt:Payload] [_, payload] = check jwt:decode(token); // Noncompliant\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Validate the token and read the claims from the validated payload.",
+          "code": "import ballerina/jwt;\n\njwt:Payload payload = check jwt:validate(token, {\n    issuer: \"example-issuer\",\n    audience: \"ballerina\",\n    signatureConfig: {certFile: \"/path/to/public.crt\"}\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.10.0",
+        "library": "2.15.2"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   }
 ]

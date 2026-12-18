@@ -22,6 +22,7 @@ import io.ballerina.projects.plugins.CompilerPlugin;
 import io.ballerina.projects.plugins.CompilerPluginContext;
 import io.ballerina.scan.ScannerContext;
 import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.JwtCodeAnalyzer;
+import io.ballerina.stdlib.jwt.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 /**
  * jwt compiler plugin.
@@ -36,6 +37,7 @@ public class JwtCompilerPlugin extends CompilerPlugin {
     public void init(CompilerPluginContext context) {
         Object object = context.userData().get(SCANNER_CONTEXT);
         if (object instanceof ScannerContext scannerContext) {
+            ScanToolCompatibility.warnIfOutdated();
             context.addCodeAnalyzer(new JwtCodeAnalyzer(scannerContext.getReporter()));
         }
     }

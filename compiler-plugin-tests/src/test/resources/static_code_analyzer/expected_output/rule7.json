@@ -2,61 +2,126 @@
   {
     "location": {
       "filePath": "unverified_decode.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 752,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule7/unverified_decode.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule7/unverified_decode.bal"
-  },
-  {
-    "location": {
-      "filePath": "unverified_decode.bal",
-      "startLine": 24,
-      "endLine": 24,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 942,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule7/unverified_decode.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule7/unverified_decode.bal"
-  },
-  {
-    "location": {
-      "filePath": "unverified_decode.bal",
       "startLine": 20,
       "endLine": 20,
-      "startColumn": 40,
-      "endColumn": 57,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 752,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule7/unverified_decode.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule7/unverified_decode.bal",
+    "message": "Public function `decodeToken` is not `isolated`.",
+    "hint": "Mark function `decodeToken` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "943d9cad0e10fa2322daa530f618bdc6:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "unverified_decode.bal",
+      "startLine": 21,
+      "endLine": 21,
+      "startColumn": 41,
+      "endColumn": 58,
       "startOffset": 851,
-      "length": 17
+      "length": 17,
+      "snippet": "jwt:decode(token)"
     },
     "rule": {
       "id": "ballerina/jwt:7",
       "numericId": 7,
+      "name": "JSON Web Tokens should not be decoded without being verified",
       "description": "A JSON Web Token is decoded without verifying its signature, issuer, audience, or expiry.",
+      "details": "Decoding a JSON Web Token without verifying it reads its header and payload without checking the signature, issuer, audience, or expiry, so any decision made from the decoded content is a decision made on attacker-supplied data. Reading a token's header to select a verification key, for example by its `kid`, before validating is legitimate, but the decoded payload should not be trusted until the token has been validated.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-7",
+      "severity": "LOW",
+      "tags": [
+        "jwt",
+        "authentication"
+      ],
+      "standards": {
+        "cwe": [
+          347,
+          345
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              7
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule7/unverified_decode.bal",
-    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule7/unverified_decode.bal"
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule7/unverified_decode.bal",
+    "message": "`jwt:decode` reads the token without verifying its signature, issuer, audience or expiry.",
+    "hint": "Validate the token with `jwt:validate` before trusting the payload that `jwt:decode` returns.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "5811f21619804d93194c69d1491bd8db:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "unverified_decode.bal",
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 942,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule7/unverified_decode.bal",
+    "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule7/unverified_decode.bal",
+    "message": "Public function `validateToken` is not `isolated`.",
+    "hint": "Mark function `validateToken` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "4cf688a9b49a818aefacfabf1a988fca:1"
+    }
   }
 ]
