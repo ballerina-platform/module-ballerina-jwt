@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
-      "name": "Avoid issuing JSON Web Tokens with a long expiry time",
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
       "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
@@ -99,7 +99,7 @@
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
-      "name": "Avoid issuing JSON Web Tokens with a long expiry time",
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
       "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
@@ -261,7 +261,7 @@
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
-      "name": "Avoid issuing JSON Web Tokens with a long expiry time",
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
       "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
@@ -347,7 +347,7 @@
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
-      "name": "Avoid issuing JSON Web Tokens with a long expiry time",
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
       "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",
@@ -395,7 +395,7 @@
     "rule": {
       "id": "ballerina/jwt:4",
       "numericId": 4,
-      "name": "Avoid issuing JSON Web Tokens with a long expiry time",
+      "name": "JSON Web Tokens should not be issued with a long expiry time",
       "description": "A JSON Web Token is issued with an expiry time that is longer than necessary.",
       "details": "A JSON Web Token cannot be revoked once issued, so its expiry time is the window during which a leaked or stolen token remains usable. Issuing tokens with a long expiry time widens that window unnecessarily.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-4",

@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/jwt:5",
       "numericId": 5,
-      "name": "Avoid validating JSON Web Tokens with a large clock skew",
+      "name": "JSON Web Tokens should not be validated with a large clock skew",
       "description": "A JSON Web Token is validated with a clock skew allowance that is larger than necessary.",
       "details": "Clock skew is applied to both ends of the expiry check, so a large clock skew allowance silently extends the effective lifetime of every token that is validated, including tokens that should already have expired.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-5",
@@ -213,7 +213,7 @@
     "rule": {
       "id": "ballerina/jwt:5",
       "numericId": 5,
-      "name": "Avoid validating JSON Web Tokens with a large clock skew",
+      "name": "JSON Web Tokens should not be validated with a large clock skew",
       "description": "A JSON Web Token is validated with a clock skew allowance that is larger than necessary.",
       "details": "Clock skew is applied to both ends of the expiry check, so a large clock skew allowance silently extends the effective lifetime of every token that is validated, including tokens that should already have expired.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-5",
@@ -299,7 +299,7 @@
     "rule": {
       "id": "ballerina/jwt:5",
       "numericId": 5,
-      "name": "Avoid validating JSON Web Tokens with a large clock skew",
+      "name": "JSON Web Tokens should not be validated with a large clock skew",
       "description": "A JSON Web Token is validated with a clock skew allowance that is larger than necessary.",
       "details": "Clock skew is applied to both ends of the expiry check, so a large clock skew allowance silently extends the effective lifetime of every token that is validated, including tokens that should already have expired.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-5",

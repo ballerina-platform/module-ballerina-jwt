@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/jwt:6",
       "numericId": 6,
-      "name": "Avoid disabling TLS validation on the JWKS endpoint client",
+      "name": "TLS validation should not be disabled on the JWKS endpoint client",
       "description": "TLS certificate validation is disabled on the client used to fetch signing keys from a JWKS endpoint.",
       "details": "Disabling TLS certificate validation on the client used to fetch signing keys from a JWKS endpoint allows an attacker in a position to intercept the connection to serve their own signing keys, defeating signature verification entirely and allowing forged tokens to be accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-6",
@@ -138,7 +138,7 @@
     "rule": {
       "id": "ballerina/jwt:6",
       "numericId": 6,
-      "name": "Avoid disabling TLS validation on the JWKS endpoint client",
+      "name": "TLS validation should not be disabled on the JWKS endpoint client",
       "description": "TLS certificate validation is disabled on the client used to fetch signing keys from a JWKS endpoint.",
       "details": "Disabling TLS certificate validation on the client used to fetch signing keys from a JWKS endpoint allows an attacker in a position to intercept the connection to serve their own signing keys, defeating signature verification entirely and allowing forged tokens to be accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-6",
@@ -263,7 +263,7 @@
     "rule": {
       "id": "ballerina/jwt:6",
       "numericId": 6,
-      "name": "Avoid disabling TLS validation on the JWKS endpoint client",
+      "name": "TLS validation should not be disabled on the JWKS endpoint client",
       "description": "TLS certificate validation is disabled on the client used to fetch signing keys from a JWKS endpoint.",
       "details": "Disabling TLS certificate validation on the client used to fetch signing keys from a JWKS endpoint allows an attacker in a position to intercept the connection to serve their own signing keys, defeating signature verification entirely and allowing forged tokens to be accepted.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-6",

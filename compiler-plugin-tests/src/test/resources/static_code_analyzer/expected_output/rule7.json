@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/jwt:7",
       "numericId": 7,
-      "name": "Avoid decoding JSON Web Tokens without verifying them",
+      "name": "JSON Web Tokens should not be decoded without being verified",
       "description": "A JSON Web Token is decoded without verifying its signature, issuer, audience, or expiry.",
       "details": "Decoding a JSON Web Token without verifying it reads its header and payload without checking the signature, issuer, audience, or expiry, so any decision made from the decoded content is a decision made on attacker-supplied data. Reading a token's header to select a verification key, for example by its `kid`, before validating is legitimate, but the decoded payload should not be trusted until the token has been validated.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-7",

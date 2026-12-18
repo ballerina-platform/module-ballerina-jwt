@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -81,7 +81,7 @@
     "fileName": "rule1/constant_reference_algorithm.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal",
     "message": "The token is issued with `myjwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `myjwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `myjwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "06e03728efe2924e211dc10c0e36dc87:1"
     }
@@ -138,7 +138,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -168,7 +168,7 @@
     "fileName": "rule1/constant_reference_algorithm.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/constant_reference_algorithm.bal",
     "message": "The token is issued with `NONE_ALGORITHM`, which leaves it unsigned.",
-    "hint": "Replace `NONE_ALGORITHM` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `NONE_ALGORITHM` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "06e03728efe2924e211dc10c0e36dc87:2"
     }
@@ -263,7 +263,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -293,7 +293,7 @@
     "fileName": "rule1/function_named_arg_capture_pattern.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_capture_pattern.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "1b0db1821fc95da3b5bc9828cbc61348:1"
     }
@@ -350,7 +350,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -380,7 +380,7 @@
     "fileName": "rule1/function_named_arg_list_pattern.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_named_arg_list_pattern.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "3d2bf8f70c6aa60d0ad46d865dd15070:1"
     }
@@ -437,7 +437,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -467,7 +467,7 @@
     "fileName": "rule1/function_pos_arg_capture_pattern.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_capture_pattern.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "28d84c4006d056f341d8a58292a5e5a7:1"
     }
@@ -524,7 +524,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -554,7 +554,7 @@
     "fileName": "rule1/function_pos_arg_list_pattern.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/function_pos_arg_list_pattern.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "ae60c1d0ee59725b902c80dcb12a617e:1"
     }
@@ -611,7 +611,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -641,7 +641,7 @@
     "fileName": "rule1/inline_named_arg.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_named_arg.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "a8e7a98ddca3ab580721f8510a6de610:1"
     }
@@ -698,7 +698,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -728,7 +728,7 @@
     "fileName": "rule1/inline_pos_arg.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/inline_pos_arg.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "c4716f388a2d8105557500f536887c5c:1"
     }
@@ -785,7 +785,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -815,7 +815,7 @@
     "fileName": "rule1/module_named_arg_capture_pattern.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_capture_pattern.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "374968e0a342d83c6f3459e079be5958:1"
     }
@@ -872,7 +872,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -902,7 +902,7 @@
     "fileName": "rule1/module_named_arg_list_pattern.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_named_arg_list_pattern.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "d2f062ff257e9308288a2ce1f30b2c0e:1"
     }
@@ -959,7 +959,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -989,7 +989,7 @@
     "fileName": "rule1/module_pos_arg_capture_pattern.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_capture_pattern.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "e8bcd3ee0abd4d9493345576310b2394:1"
     }
@@ -1046,7 +1046,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -1076,7 +1076,7 @@
     "fileName": "rule1/module_pos_arg_list_pattern.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/module_pos_arg_list_pattern.bal",
     "message": "The token is issued with `jwt:NONE`, which leaves it unsigned.",
-    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `jwt:NONE` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "eccfbb8329f5a8686da5aef997443210:1"
     }
@@ -1095,7 +1095,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -1125,7 +1125,7 @@
     "fileName": "rule1/string_literal_algorithm.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/string_literal_algorithm.bal",
     "message": "The token is issued with `\"none\"`, which leaves it unsigned.",
-    "hint": "Replace `\"none\"` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `\"none\"` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "1d5f88faff2ba3044f66663d64d70ace:1"
     }
@@ -1182,7 +1182,7 @@
     "rule": {
       "id": "ballerina/jwt:1",
       "numericId": 1,
-      "name": "Avoid using weak cipher algorithms when signing and verifying JWTs",
+      "name": "JSON Web Tokens should not be signed or verified with weak algorithms",
       "description": "A JSON Web Token is signed or verified with a weak or unsuitable algorithm.",
       "details": "Signing or verifying a JSON Web Token with a weak algorithm, or accepting one that declares `none`, allows an attacker to forge tokens and impersonate any user.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-1",
@@ -1212,7 +1212,7 @@
     "fileName": "rule1/string_literal_algorithm.bal",
     "filePath": "module-ballerina-jwt/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/string_literal_algorithm.bal",
     "message": "The token is issued with `\"none\"`, which leaves it unsigned.",
-    "hint": "Replace `\"none\"` with a strong signature algorithm, such as RS256.",
+    "hint": "Replace `\"none\"` with a strong signature algorithm, such as `RS256`.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "ee3d576975911fe6bbd1e0097e65ac58:1"
     }

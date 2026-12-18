@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/jwt:3",
       "numericId": 3,
-      "name": "Avoid validating JSON Web Tokens without checking the issuer and the audience",
+      "name": "JSON Web Tokens should be validated against the expected issuer and audience",
       "description": "A JSON Web Token is validated without checking that the issuer and the audience match what the service expects.",
       "details": "Validating a JSON Web Token without checking its issuer and audience allows a token that was issued by a different issuer, or intended for a different service, to be accepted here. This can let a token obtained from one service be replayed against another.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-3",
@@ -137,7 +137,7 @@
     "rule": {
       "id": "ballerina/jwt:3",
       "numericId": 3,
-      "name": "Avoid validating JSON Web Tokens without checking the issuer and the audience",
+      "name": "JSON Web Tokens should be validated against the expected issuer and audience",
       "description": "A JSON Web Token is validated without checking that the issuer and the audience match what the service expects.",
       "details": "Validating a JSON Web Token without checking its issuer and audience allows a token that was issued by a different issuer, or intended for a different service, to be accepted here. This can let a token obtained from one service be replayed against another.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-3",

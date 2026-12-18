@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/jwt:2",
       "numericId": 2,
-      "name": "Avoid validating JSON Web Tokens without a signature configuration",
+      "name": "JSON Web Tokens should not be validated without a signature configuration",
       "description": "A JSON Web Token is validated without a signature configuration, so its signature is never verified.",
       "details": "Validating a JSON Web Token without a signature configuration means the token's signature is never cryptographically verified, so an attacker can submit a forged or tampered token with arbitrary claims and have it accepted as valid.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-2",
@@ -137,7 +137,7 @@
     "rule": {
       "id": "ballerina/jwt:2",
       "numericId": 2,
-      "name": "Avoid validating JSON Web Tokens without a signature configuration",
+      "name": "JSON Web Tokens should not be validated without a signature configuration",
       "description": "A JSON Web Token is validated without a signature configuration, so its signature is never verified.",
       "details": "Validating a JSON Web Token without a signature configuration means the token's signature is never cryptographically verified, so an attacker can submit a forged or tampered token with arbitrary claims and have it accepted as valid.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-2",
@@ -261,7 +261,7 @@
     "rule": {
       "id": "ballerina/jwt:2",
       "numericId": 2,
-      "name": "Avoid validating JSON Web Tokens without a signature configuration",
+      "name": "JSON Web Tokens should not be validated without a signature configuration",
       "description": "A JSON Web Token is validated without a signature configuration, so its signature is never verified.",
       "details": "Validating a JSON Web Token without a signature configuration means the token's signature is never cryptographically verified, so an attacker can submit a forged or tampered token with arbitrary claims and have it accepted as valid.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-jwt-2",

@@ -44,7 +44,7 @@ public class AvoidWeakCipherAlgorithmsRule implements JwtFunctionRule {
     private static final String MESSAGE =
             "The token is issued with `%s`, which leaves it unsigned.";
     private static final String HINT =
-            "Replace `%s` with a strong signature algorithm, such as RS256.";
+            "Replace `%s` with a strong signature algorithm, such as `RS256`.";
     private static final String NONE = "none";
 
     @Override
