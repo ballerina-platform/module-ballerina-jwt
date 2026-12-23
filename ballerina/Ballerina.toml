@@ -1,7 +1,7 @@
 [package]
 org = "ballerina"
 name = "jwt"
-version = "2.15.2"
+version = "2.15.3"
 authors = ["Ballerina"]
 keywords = ["security", "authentication", "jwt", "jwk", "jws", "Type/Library", "Area/Built-in", "Area/Security & Identity", "Name/JWT"]
 repository = "https://github.com/ballerina-platform/module-ballerina-jwt"
@@ -15,5 +15,5 @@ graalvmCompatible = true
 [[platform.java21.dependency]]
 groupId = "io.ballerina.stdlib"
 artifactId = "jwt-native"
-version = "2.15.2"
-path = "../native/build/libs/jwt-native-2.15.2.jar"
+version = "2.15.3"
+path = "../native/build/libs/jwt-native-2.15.3.jar"
