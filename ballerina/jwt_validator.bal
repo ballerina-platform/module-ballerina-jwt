@@ -153,8 +153,10 @@ isolated function getHeader(string encodedHeader) returns Header|Error {
         string|error result = 'string:fromBytes(decodedHeader);
         if result is string {
             json|error jsonHeader = result.fromJsonString();
-            if jsonHeader is json {
-                return parseHeader(<map<json>> jsonHeader);
+            if jsonHeader is map<json> {
+                return parseHeader(jsonHeader);
+            } else if jsonHeader is json {
+                return prepareError("JWT header is not a JSON object.");
             } else {
                 return prepareError("String to JSON conversion failed for JWT header.", jsonHeader);
             }
@@ -172,8 +174,10 @@ isolated function getPayload(string encodedPayload) returns Payload|Error {
         string|error result = 'string:fromBytes(decodedPayload);
         if result is string {
             json|error jsonPayload = result.fromJsonString();
-            if jsonPayload is json {
-                return parsePayload(<map<json>> jsonPayload);
+            if jsonPayload is map<json> {
+                return parsePayload(jsonPayload);
+            } else if jsonPayload is json {
+                return prepareError("JWT payload is not a JSON object.");
             } else {
                 return prepareError("String to JSON conversion failed for JWT paylaod.", jsonPayload);
             }
@@ -217,13 +221,13 @@ isolated function parseHeader(map<json> headerMap) returns Header|Error {
                 }
             }
             TYP => {
-                header.typ = <string>headerMap[key];
+                header.typ = check getStringValue(headerMap[key], key, "header");
             }
             CTY => {
-                header.cty = <string>headerMap[key];
+                header.cty = check getStringValue(headerMap[key], key, "header");
             }
             KID => {
-                header.kid = <string>headerMap[key];
+                header.kid = check getStringValue(headerMap[key], key, "header");
             }
             _ => {
                 header[key] = headerMap[key];
@@ -239,13 +243,15 @@ isolated function parsePayload(map<json> payloadMap) returns Payload|Error {
     foreach string key in keys {
         match key {
             ISS => {
-                payload.iss = <string>payloadMap[key];
+                payload.iss = check getStringValue(payloadMap[key], key, "payload");
             }
             SUB => {
-                payload.sub = <string>payloadMap[key];
+                payload.sub = check getStringValue(payloadMap[key], key, "payload");
             }
             AUD => {
-                payload.aud = payloadMap[key] is json[] ? check convertToStringArray(<json[]>payloadMap[key]) : <string>payloadMap[key];
+                json aud = payloadMap[key];
+                payload.aud = aud is json[] ? check convertToStringArray(aud) :
+                    check getStringValue(aud, key, "payload");
             }
             EXP => {
                 string exp = payloadMap[key].toString();
@@ -275,7 +281,7 @@ isolated function parsePayload(map<json> payloadMap) returns Payload|Error {
                 }
             }
             JTI => {
-                payload.jti = <string>payloadMap[key];
+                payload.jti = check getStringValue(payloadMap[key], key, "payload");
             }
             _ => {
                 payload[key] = payloadMap[key];
@@ -283,6 +289,13 @@ isolated function parsePayload(map<json> payloadMap) returns Payload|Error {
         }
     }
     return payload;
+}
+
+isolated function getStringValue(json value, string key, string jwtPart) returns string|Error {
+    if value is string {
+        return value;
+    }
+    return prepareError("Expected a string for '" + key + "' in the JWT " + jwtPart + ".");
 }
 
 isolated function validateSignature(string jwt, Header header, Payload payload, ValidatorConfig validatorConfig,
@@ -299,10 +312,11 @@ isolated function validateSignature(string jwt, Header header, Payload payload, 
     }
 
     string[] encodedJwtComponents = check getJwtComponents(jwt);
-    if alg != NONE && (validatorSignatureConfig is ValidatorSignatureConfig) {
-        if encodedJwtComponents.length() == 2 {
-            return prepareError("Not a valid JWS. Signature part is required.");
+    if encodedJwtComponents.length() == 2 {
+        if validatorSignatureConfig is () {
+            return;
         }
+        return prepareError("Not a valid JWS. Signature part is required.");
     }
 
     string headerPayloadPart = encodedJwtComponents[0] + "." + encodedJwtComponents[1];
@@ -479,8 +493,10 @@ isolated function getJwksArray(string stringResponse) returns json[]|Error {
     json|error jsonResponse = stringResponse.fromJsonString();
     if jsonResponse is json {
         json|error jwks = jsonResponse.keys;
-        if jwks is json {
-            return <json[]> jwks;
+        if jwks is json[] {
+            return jwks;
+        } else if jwks is json {
+            return prepareError("Expected an array for the 'keys' property of the JWKS response.");
         } else {
             return prepareError("Failed to access 'keys' property from the JSON '" + jsonResponse.toString() + "'.", jwks);
         }
