@@ -59,8 +59,12 @@ public class JwksClient {
         String httpVersion = getBStringValueIfPresent(clientConfig, JwtConstants.HTTP_VERSION).getValue();
         BMap<BString, Object> secureSocket =
                 (BMap<BString, Object>) getBMapValueIfPresent(clientConfig, JwtConstants.SECURE_SOCKET);
-        URI uri = buildUri(url.getValue(), secureSocket);
-        HttpRequest request = buildHttpRequest(uri);
+        HttpRequest request;
+        try {
+            request = buildHttpRequest(buildUri(url.getValue(), secureSocket));
+        } catch (IllegalArgumentException e) {
+            return createError("Invalid JWKS URL '" + url.getValue() + "'. " + e.getMessage());
+        }
         if (secureSocket != null) {
             try {
                 SSLContext sslContext = getSslContext(secureSocket);

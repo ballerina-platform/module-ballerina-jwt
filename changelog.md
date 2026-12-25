@@ -3,6 +3,14 @@ This file contains all the notable changes done to the Ballerina JWT package thr
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- [[#9709] Return a `jwt:Error` instead of panicking when the JWT header or payload has unexpected JSON types](https://github.com/ballerina-platform/ballerina-library/issues/9709)
+- [[#9710] Fix the panic when validating a JWT without a signature segment and without a `signatureConfig`](https://github.com/ballerina-platform/ballerina-library/issues/9710)
+- [[#9714] Return a `jwt:Error` instead of panicking for a non-array JWKS `keys` member or an invalid JWKS URL](https://github.com/ballerina-platform/ballerina-library/issues/9714)
+
 ## [2.15.3] - 2026-12-23
 
 ### Added

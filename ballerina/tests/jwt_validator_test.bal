@@ -808,3 +808,92 @@ isolated function testValidateJwtSignatureWithInvalidAlgorithm() {
         test:assertFail("Expected error not found.");
     }
 }
+
+isolated function malformedJwtDataProvider() returns map<[string, string, string]> {
+    return {
+        "headerAsArray": ["[1,2]", "{}", "JWT header is not a JSON object."],
+        "headerAsNull": ["null", "{}", "JWT header is not a JSON object."],
+        "typAsInt": ["{\"alg\":\"HS256\",\"typ\":1}", "{}", "Expected a string for 'typ' in the JWT header."],
+        "ctyAsArray": ["{\"alg\":\"HS256\",\"cty\":[]}", "{}", "Expected a string for 'cty' in the JWT header."],
+        "kidAsNull": ["{\"alg\":\"HS256\",\"kid\":null}", "{}", "Expected a string for 'kid' in the JWT header."],
+        "payloadAsString": ["{\"alg\":\"HS256\"}", "\"text\"", "JWT payload is not a JSON object."],
+        "issAsInt": ["{\"alg\":\"HS256\"}", "{\"iss\":5}", "Expected a string for 'iss' in the JWT payload."],
+        "subAsObject": ["{\"alg\":\"HS256\"}", "{\"sub\":{}}", "Expected a string for 'sub' in the JWT payload."],
+        "jtiAsBoolean": ["{\"alg\":\"HS256\"}", "{\"jti\":true}", "Expected a string for 'jti' in the JWT payload."],
+        "audAsInt": ["{\"alg\":\"HS256\"}", "{\"aud\":5}", "Expected a string for 'aud' in the JWT payload."]
+    };
+}
+
+@test:Config {
+    dataProvider: malformedJwtDataProvider
+}
+isolated function testMalformedJwtReturnsError(string header, string payload, string expectedError) returns error? {
+    string jwt = string `${encodeBase64Url(header.toBytes())}.${encodeBase64Url(payload.toBytes())}.c2ln`;
+
+    [Header, Payload]|Error decoded = decode(jwt);
+    if decoded is Error {
+        assertContains(decoded, expectedError);
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+
+    Payload|Error validated = validate(jwt, {signatureConfig: {secret: "s3cr3t"}});
+    if validated is Error {
+        assertContains(validated, expectedError);
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+}
+
+@test:Config {}
+isolated function testListenerAuthProviderWithMalformedJwt() returns error? {
+    ListenerJwtAuthProvider provider = new ({signatureConfig: {secret: "s3cr3t"}});
+    string jwt = string `${encodeBase64Url("[1,2]".toBytes())}.${encodeBase64Url("{}".toBytes())}.c2ln`;
+    Payload|Error result = provider.authenticate(jwt);
+    if result is Error {
+        assertContains(result, "JWT header is not a JSON object.");
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+}
+
+@test:Config {}
+isolated function testValidateJwtWithoutSignatureSegment() returns error? {
+    string header = encodeBase64Url("{\"alg\":\"HS256\"}".toBytes());
+    string payload = encodeBase64Url("{\"sub\":\"alice\"}".toBytes());
+    string jwt = string `${header}.${payload}`;
+
+    Payload result = check validate(jwt, {});
+    test:assertEquals(result?.sub, "alice");
+
+    Payload|Error resultWithSignatureConfig = validate(jwt, {signatureConfig: {secret: "s3cr3t"}});
+    if resultWithSignatureConfig is Error {
+        assertContains(resultWithSignatureConfig, "Not a valid JWS. Signature part is required.");
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+}
+
+@test:Config {}
+isolated function testJwksResponseWithNonArrayKeys() {
+    json[]|Error result = getJwksArray("{\"keys\": {}}");
+    if result is Error {
+        assertContains(result, "Expected an array for the 'keys' property of the JWKS response.");
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+}
+
+@test:Config {
+    dataProvider: isolated function() returns string[][] {
+        return [["http://localhost:9445/a b"], ["ftp://localhost:9445/jwks"]];
+    }
+}
+isolated function testJwksWithInvalidUrl(string url) {
+    string|Error result = getJwksResponse(url, {});
+    if result is Error {
+        assertContains(result, "Invalid JWKS URL");
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+}
